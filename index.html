@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nias Heritage Map · Tanö Niha</title>
+  <meta name="description" content="Interactive historical map of Tanö Niha (Nias Island) preserving authentic Li Niha place names, village heritage, historical itineraries, Nias Wikipedia, Arsip Ono Niha, hoho chants, and Nias Wikibooks primary sources." />
+
+  <!-- Fonts with full Latin Extended-A support for Li Niha diacritics (ö, ŵ, Ŵ, ') -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- MapLibre GL JS -->
+  <link href="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.js"></script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Full-bleed Map Canvas -->
+    <div id="map" aria-label="Interactive Nias Heritage Map"></div>
+
+    <!-- Top Floating Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-toggle-sidebar" class="icon-btn mobile-only" aria-label="Toggle Menu" title="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">TN</div>
+          <div class="brand-text">
+            <h1 id="app-title">Nias Heritage Map</h1>
+            <p id="app-subtitle">Tanö Niha · Historical Cartography &amp; Primary Sources</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diacritic-tolerant Search -->
+      <div class="search-wrap">
+        <div class="search-input-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Search Li Niha or official name (e.g. Lölöwa'u, Lolowau, Siŵahumola)…"
+          />
+        </div>
+        <div id="search-results" class="search-results hidden" role="listbox"></div>
+      </div>
+
+      <!-- Controls: Timeline, 3D Terrain, Reset View, Language Switcher -->
+      <div class="topbar-right">
+        <button id="btn-timeline" class="pill-btn active" aria-expanded="true" aria-controls="timeline-bar" title="Toggle History Timeline">
+          <span class="timeline-icon" aria-hidden="true">◷</span>
+          <span id="label-timeline">Timeline</span>
+        </button>
+        <button id="btn-terrain" class="pill-btn active" title="Toggle 3D Terrain">
+          <span class="dot-indicator"></span>
+          <span id="label-terrain">3D Terrain</span>
+        </button>
+        <button id="btn-reset-view" class="pill-btn" title="Reset Map View">
+          <span id="label-reset">Reset View</span>
+        </button>
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="id">ID</button>
+          <button class="lang-btn" data-lang="nia">NIA</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Collapsible History Timeline Ribbon (linked to Nias Wikipedia Ofanöŵa Ginötö) -->
+    <section id="timeline-bar" class="timeline-bar" aria-label="Nias History Timeline">
+      <div class="timeline-left">
+        <a
+          id="timeline-wiki-link"
+          class="timeline-wiki-pill"
+          href="https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Ofanöŵa Ginötö Nono Niha (Nias Wikipedia)"
+        >
+          <span class="timeline-wiki-label">Ofanöŵa Ginötö</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="btn-timeline-prev" class="timeline-scroll-btn" type="button" aria-label="Scroll timeline earlier">‹</button>
+      </div>
+
+      <div id="timeline-track" class="timeline-track" role="list"></div>
+
+      <div class="timeline-right">
+        <button id="btn-timeline-next" class="timeline-scroll-btn" type="button" aria-label="Scroll timeline later">›</button>
+        <button id="btn-collapse-timeline" class="timeline-scroll-btn" type="button" aria-label="Collapse timeline" title="Collapse Timeline">▴</button>
+      </div>
+    </section>
+
+    <!-- Left Exploration Sidebar (History Layers & Itineraries) -->
+    <aside id="sidebar" class="sidebar">
+      <div id="nia-notice" class="nia-notice hidden"></div>
+
+      <nav class="sidebar-tabs" role="tablist">
+        <button id="tab-layers" class="tab-btn active" role="tab" aria-selected="true">
+          History Layers
+        </button>
+        <button id="tab-journeys" class="tab-btn" role="tab" aria-selected="false">
+          Itineraries
+        </button>
+      </nav>
+
+      <!-- Tab 1: History Layers -->
+      <section id="panel-layers" class="sidebar-body">
+        <p id="layers-intro" class="panel-intro"></p>
+        <div id="layers-list" class="layers-list"></div>
+      </section>
+
+      <!-- Tab 2: Historical Itineraries -->
+      <section id="panel-journeys" class="sidebar-body hidden">
+        <div id="journeys-catalog">
+          <p id="journeys-intro" class="panel-intro"></p>
+          <div id="journeys-list" class="journeys-list"></div>
+        </div>
+        <div id="journey-player" class="journey-player hidden"></div>
+      </section>
+
+      <!-- Compact Map Legend -->
+      <footer class="sidebar-footer">
+        <div class="legend-title" id="legend-title">Legend</div>
+        <div class="legend-items">
+          <span class="legend-item"><span class="legend-swatch swatch-building"></span><span id="legend-building">3D Village Structure (zoom in)</span></span>
+          <span class="legend-item"><span class="legend-swatch swatch-route"></span><span id="legend-route">Historical Itinerary</span></span>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Right Detail Drawer (Place / Building / Wikipedia / Primary Sources) -->
+    <aside id="detail-panel" class="detail-panel hidden" aria-live="polite">
+      <div class="detail-header">
+        <div>
+          <div id="detail-precision-badge" class="precision-badge"></div>
+          <h2 id="detail-title" class="detail-title"></h2>
+          <div id="detail-pronunciation" class="detail-pronunciation"></div>
+        </div>
+        <button id="btn-close-detail" class="icon-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="detail-content" class="detail-content"></div>
+    </aside>
+
+    <!-- Archival Photo Lightbox Modal (Wikimedia Commons) -->
+    <div id="media-lightbox" class="media-lightbox hidden" role="dialog" aria-modal="true" aria-label="Archival Photo Preview">
+      <div class="lightbox-dialog">
+        <button id="btn-close-lightbox" class="lightbox-close-btn" type="button" aria-label="Close">×</button>
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <div class="lightbox-meta">
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <div class="lightbox-footer">
+            <span id="lightbox-credit" class="lightbox-credit"></span>
+            <a id="lightbox-commons-link" class="lightbox-commons-link" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">
+              View on Wikimedia Commons ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "itineraries": [
+    {
+      "id": "1900-ewald-krumm",
+      "file": "data/itineraries/1900-ewald-krumm.json",
+      "year": "1900",
+      "timeline_id": "1900-krumm",
+      "color": "#B45309",
+      "title": {
+        "en": "1900: Ewald Krumm's Journey to Lölöwa'u",
+        "id": "1900: Perjalanan Ewald Krumm ke Lölöwa'u",
+        "nia": "1900: Perjalanan Ewald Krumm ke Lölöwa'u"
+      },
+      "subtitle": {
+        "en": "Lahusa (Sirombu) → Sisarahili → Lölöwa'u",
+        "id": "Lahusa (Sirombu) → Sisarahili → Lölöwa'u",
+        "nia": "Lahusa (Sirombu) → Sisarahili → Lölöwa'u"
+      }
+    }
+  ]
+}

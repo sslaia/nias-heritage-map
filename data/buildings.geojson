@@ -1,0 +1,150 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "bldg-siwahumola-house",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [97.56736, 0.89982],
+          [97.56764, 0.89982],
+          [97.56764, 0.89957],
+          [97.56736, 0.89957],
+          [97.56736, 0.89982]
+        ]]
+      },
+      "properties": {
+        "id": "bldg-siwahumola-house",
+        "place_id": "sisarahili",
+        "name_nia": "Omo Siŵahumola (Hilltop House)",
+        "building_type": "omo_sebua",
+        "status": "historical",
+        "height": 14,
+        "base_height": 0,
+        "color": "#991B1B",
+        "description": {
+          "en": "Hilltop residence of Siŵahumola in Sisarahili, visited by Ewald Krumm in 1900. Footprint is illustrative pending local GPS/archaeological survey.",
+          "id": "Rumah di puncak bukit milik Siŵahumola di Sisarahili yang dikunjungi Ewald Krumm pada tahun 1900. Denah bersifat ilustratif menunggu pemetaan GPS/arkeologis setempat.",
+          "nia": "Rumah di puncak bukit milik Siŵahumola di Sisarahili yang dikunjungi Ewald Krumm pada tahun 1900. Denah bersifat ilustratif menunggu pemetaan GPS/arkeologis setempat."
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bldg-siwahumola-tower",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [97.56771, 0.89979],
+          [97.56789, 0.89979],
+          [97.56789, 0.89961],
+          [97.56771, 0.89961],
+          [97.56771, 0.89979]
+        ]]
+      },
+      "properties": {
+        "id": "bldg-siwahumola-tower",
+        "place_id": "sisarahili",
+        "name_nia": "Malige / High Captivity Tower of Siŵahumola",
+        "building_type": "tower",
+        "status": "historical",
+        "height": 28,
+        "base_height": 0,
+        "color": "#7F1D1D",
+        "description": {
+          "en": "High fortified tower described in 1900 where Siŵahumola confined captured people prior to selling them as slaves to Acehnese traders. Position is illustrative.",
+          "id": "Menara tinggi berbenteng yang dicatat pada tahun 1900 tempat Siŵahumola menahan orang-orang tangkapan sebelum dijual sebagai budak kepada pedagang Aceh. Posisi bersifat ilustratif.",
+          "nia": "Menara tinggi berbenteng yang dicatat pada tahun 1900 tempat Siŵahumola menahan orang-orang tangkapan sebelum dijual sebagai budak kepada pedagang Aceh. Posisi bersifat ilustratif."
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bldg-lahusa-mission",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [97.51457, 0.91871],
+          [97.51489, 0.91871],
+          [97.51489, 0.91847],
+          [97.51457, 0.91847],
+          [97.51457, 0.91871]
+        ]]
+      },
+      "properties": {
+        "id": "bldg-lahusa-mission",
+        "place_id": "lahusa",
+        "name_nia": "Pos RMG Lahusa, Sirombu (Ewald Krumm, c. 1900)",
+        "building_type": "mission_station",
+        "status": "historical",
+        "height": 11,
+        "base_height": 0,
+        "color": "#1D4ED8",
+        "description": {
+          "en": "Rhenish Mission house in Lahusa (Sirombu District, West Nias) where Ewald Krumm was based when launching his 1900 journey inland to Sisarahili and Lölöwa'u. Position is illustrative.",
+          "id": "Rumah misi RMG di Lahusa (Kecamatan Sirombu, Nias Barat) tempat Ewald Krumm berkedudukan saat memulai perjalanan tahun 1900 menuju Sisarahili dan Lölöwa'u. Posisi bersifat ilustratif.",
+          "nia": "Rumah misi RMG di Lahusa (Kecamatan Sirombu, Nias Barat) tempat Ewald Krumm berkedudukan saat memulai perjalanan tahun 1900 menuju Sisarahili dan Lölöwa'u. Posisi bersifat ilustratif."
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bldg-fadoli-compound",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [97.58332, 0.90393],
+          [97.58370, 0.90393],
+          [97.58370, 0.90364],
+          [97.58332, 0.90364],
+          [97.58332, 0.90393]
+        ]]
+      },
+      "properties": {
+        "id": "bldg-fadoli-compound",
+        "place_id": "lolowau",
+        "name_nia": "Omo Zalawa Fadoli — Lölöwa'u (1900)",
+        "building_type": "omo_sebua",
+        "status": "historical",
+        "height": 15,
+        "base_height": 0,
+        "color": "#B45309",
+        "description": {
+          "en": "Historic gathering place of Chief Fadoli and his household in Lölöwa'u, where 125 people were received into Christianity in 1900. Position is illustrative.",
+          "id": "Kompleks kediaman Kepala Adat Fadoli di Lölöwa'u tempat 125 orang diterima masuk Kristen pada tahun 1900. Posisi bersifat ilustratif.",
+          "nia": "Kompleks kediaman Kepala Adat Fadoli di Lölöwa'u tempat 125 orang diterima masuk Kristen pada tahun 1900. Posisi bersifat ilustratif."
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bldg-bawomataluo-omo-sebua",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [97.77015, 0.61452],
+          [97.77055, 0.61452],
+          [97.77055, 0.61420],
+          [97.77015, 0.61420],
+          [97.77015, 0.61452]
+        ]]
+      },
+      "properties": {
+        "id": "bldg-bawomataluo-omo-sebua",
+        "place_id": "bawomataluo",
+        "name_nia": "Omo Sebua Bawömataluo",
+        "building_type": "omo_sebua",
+        "status": "extant",
+        "height": 22,
+        "base_height": 0,
+        "color": "#B45309",
+        "description": {
+          "en": "Monumental surviving chief's house built with massive ironwood pillars and earthquake-resilient joinery, overlooking the megalithic plaza of Bawömataluo.",
+          "id": "Rumah adat besar bangsawan yang masih berdiri kokoh dengan tiang kayu besi raksasa dan sambungan tahan gempa, menghadap halaman megalitik Bawömataluo.",
+          "nia": "Rumah adat besar bangsawan yang masih berdiri kokoh dengan tiang kayu besi raksasa dan sambungan tahan gempa, menghadap halaman megalitik Bawömataluo."
+        }
+      }
+    }
+  ]
+}

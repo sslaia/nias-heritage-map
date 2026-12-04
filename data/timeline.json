@@ -1,0 +1,223 @@
+{
+  "source_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha",
+  "source_title": {
+    "en": "Ofanöŵa Ginötö Nono Niha (Nias Wikipedia)",
+    "id": "Ofanöŵa Ginötö Nono Niha (Wikipedia Nias)",
+    "nia": "Ofanöŵa Ginötö Nono Niha"
+  },
+  "events": [
+    {
+      "id": "prehistory-togi-ndrawa",
+      "year": -12000,
+      "year_label": "~12,000 BCE",
+      "color": "#B45309",
+      "title": {
+        "en": "Earliest Inhabitants at Tögi Ndrawa",
+        "id": "Penghuni Pertama di Gua Tögi Ndrawa",
+        "nia": "Lahe Zowanua Si Föföna ba Dögi Ndrawa"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#I._In%C3%B6t%C3%B6_F%C3%B6na_(amb%C3%B6_t%C3%B6ra_55.000_f%C3%B6na_Keriso_%E2%80%93_1450_aefa_Keriso)"
+    },
+    {
+      "id": "1200-boronadu",
+      "year": 1200,
+      "year_label": "1200–1450",
+      "color": "#B45309",
+      "place_id": "gomo",
+      "title": {
+        "en": "Börönadu (Gomo) & Ancestral Banua",
+        "id": "Börönadu (Gomo) & Banua Leluhur",
+        "nia": "Teteholi Ana'a / Börönadu ba Gomo"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#I._In%C3%B6t%C3%B6_F%C3%B6na_(amb%C3%B6_t%C3%B6ra_55.000_f%C3%B6na_Keriso_%E2%80%93_1450_aefa_Keriso)"
+    },
+    {
+      "id": "1500-megaliths",
+      "year": 1500,
+      "year_label": "1500–1760",
+      "color": "#B45309",
+      "place_id": "bawomataluo",
+      "title": {
+        "en": "Megalithic Era & Southward Expansion",
+        "id": "Pendirian Megalit & Perpindahan ke Selatan",
+        "nia": "Fanaru'ö Gowe & Fa'awu'a Miraya"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#III._Fanaru'%C3%B6_Gowe_&_Fa'awu'a_Regional_(amb%C3%B6_t%C3%B6ra_1500_%E2%80%93_1760_aefa_Keriso)"
+    },
+    {
+      "id": "1669-voc",
+      "year": 1669,
+      "year_label": "1669–1693",
+      "color": "#991B1B",
+      "place_id": "gunungsitoli",
+      "title": {
+        "en": "VOC Trade Monopoly & Early Slave Trade",
+        "id": "Monopoli VOC & Awal Perdagangan Budak",
+        "nia": "Monopoli Wogale VOC & Wogale Sawuyu"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#III._Fanaru'%C3%B6_Gowe_&_Fa'awu'a_Regional_(amb%C3%B6_t%C3%B6ra_1500_%E2%80%93_1760_aefa_Keriso)"
+    },
+    {
+      "id": "1790-slave-trade",
+      "year": 1790,
+      "year_label": "1790–1830",
+      "color": "#991B1B",
+      "place_id": "telukdalam",
+      "title": {
+        "en": "Peak Slave Trade & Fortified Hilltop Banua",
+        "id": "Puncak Perdagangan Budak & Banua Benteng",
+        "nia": "Puncak Perdagangan Budak & Banua Hili"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#IV._Zaman_Perdagangan_Budak_&_Pergulatan_Dengan_Orang_Eropa_(1790_%E2%80%93_1864)"
+    },
+    {
+      "id": "1855-orahili",
+      "year": 1855,
+      "year_label": "1855–1863",
+      "color": "#991B1B",
+      "title": {
+        "en": "Orahili War & Dutch Expeditions",
+        "id": "Perang Orahili & Ekspedisi Belanda",
+        "nia": "Perang Orahili & Ekspedisi Belanda"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#IV._Zaman_Perdagangan_Budak_&_Pergulatan_Dengan_Orang_Eropa_(1790_%E2%80%93_1864)"
+    },
+    {
+      "id": "1865-denninger",
+      "year": 1865,
+      "year_label": "1865",
+      "color": "#1D4ED8",
+      "place_id": "gunungsitoli",
+      "title": {
+        "en": "Denninger Arrives in Gunungsitoli (RMG)",
+        "id": "Denninger Tiba di Gunungsitoli (RMG)",
+        "nia": "Fa'atohare Denninger ba Gunungsitoli"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#V._Kedatangan_Misi_Protestan_&_Pemerintahan_Kolonial_(1865_%E2%80%93_1914)"
+    },
+    {
+      "id": "1892-sirombu",
+      "year": 1892,
+      "year_label": "1892",
+      "color": "#1D4ED8",
+      "place_id": "lahusa",
+      "title": {
+        "en": "Sirombu Mission Station (West Coast)",
+        "id": "Stasiun Misi Sirombu Didirikan",
+        "nia": "Stasiun Misi Sirombu (August Lett)"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#V._Kedatangan_Misi_Protestan_&_Pemerintahan_Kolonial_(1865_%E2%80%93_1914)"
+    },
+    {
+      "id": "1900-krumm",
+      "year": 1900,
+      "year_label": "1900",
+      "color": "#B45309",
+      "itinerary_id": "1900-ewald-krumm",
+      "title": {
+        "en": "Krumm's Journey: Lahusa → Lölöwa'u",
+        "id": "Perjalanan Krumm: Lahusa → Lölöwa'u",
+        "nia": "Fofanö Krumm: Lahusa → Lölöwa'u"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#V._Kedatangan_Misi_Protestan_&_Pemerintahan_Kolonial_(1865_%E2%80%93_1914)"
+    },
+    {
+      "id": "1908-south-nias",
+      "year": 1908,
+      "year_label": "1908",
+      "color": "#991B1B",
+      "title": {
+        "en": "Fall of South Nias & Forced Labor (Rodi)",
+        "id": "Kejatuhan Nias Selatan & Kerja Rodi",
+        "nia": "Kejatuhan Nias Selatan & Rodi"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#V._Kedatangan_Misi_Protestan_&_Pemerintahan_Kolonial_(1865_%E2%80%93_1914)"
+    },
+    {
+      "id": "1911-bible",
+      "year": 1911,
+      "year_label": "1911",
+      "color": "#1D4ED8",
+      "title": {
+        "en": "Soera Ni'amoni'ö (Li Niha Bible)",
+        "id": "Alkitab Bahasa Nias (Soera Ni'amoni'ö)",
+        "nia": "Soera Ni'amoni'ö ba Li Niha"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#V._Kedatangan_Misi_Protestan_&_Pemerintahan_Kolonial_(1865_%E2%80%93_1914)"
+    },
+    {
+      "id": "1915-fangesa",
+      "year": 1915,
+      "year_label": "1915–1930",
+      "color": "#0F766E",
+      "title": {
+        "en": "Great Awakening (Fangesa Dödö Sebua)",
+        "id": "Pertobatan Massal (Fangesa Dödö Sebua)",
+        "nia": "Fangesa Dödö Sebua"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#VI._Pertobatan_Massal,_Otonomi_&_Perang_(1915_%E2%80%93_1945)"
+    },
+    {
+      "id": "1935-boronadu",
+      "year": 1935,
+      "year_label": "1935",
+      "color": "#0F766E",
+      "place_id": "gomo",
+      "title": {
+        "en": "Conversion of Börö Nadu, Gomo",
+        "id": "Pertobatan Börö Nadu, Gomo",
+        "nia": "Pertobatan Börö Nadu ba Gomo"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#VI._Pertobatan_Massal,_Otonomi_&_Perang_(1915_%E2%80%93_1945)"
+    },
+    {
+      "id": "1945-independence",
+      "year": 1945,
+      "year_label": "1945",
+      "color": "#1D4ED8",
+      "title": {
+        "en": "Indonesian Independence Reaches Nias",
+        "id": "Berita Kemerdekaan Tiba di Nias",
+        "nia": "Kemerdekaan Indonesia ba Danö Niha"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#VII._Era_Modern:_Kemerdekaan_&_Konsolidasi_(1945_%E2%80%93_1965)"
+    },
+    {
+      "id": "1991-museum",
+      "year": 1991,
+      "year_label": "1991",
+      "color": "#0F766E",
+      "place_id": "gunungsitoli",
+      "title": {
+        "en": "Museum Pusaka Nias Founded",
+        "id": "Museum Pusaka Nias Berdiri",
+        "nia": "Museum Pusaka Nias Berdiri"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#VII._Era_Modern:_Kemerdekaan_&_Konsolidasi_(1945_%E2%80%93_1965)"
+    },
+    {
+      "id": "2005-earthquake",
+      "year": 2005,
+      "year_label": "2005",
+      "color": "#991B1B",
+      "title": {
+        "en": "Great Nias Earthquake (28 March)",
+        "id": "Gempa Besar Nias (28 Maret)",
+        "nia": "Durudanö Sabölö-bölö (28 Maret)"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#VII._Era_Modern:_Kemerdekaan_&_Konsolidasi_(1945_%E2%80%93_1965)"
+    },
+    {
+      "id": "2013-narrative",
+      "year": 2013,
+      "year_label": "2013+",
+      "color": "#0F766E",
+      "title": {
+        "en": "Reclaiming the Nias Narrative",
+        "id": "Merebut Kembali Narasi Nias",
+        "nia": "Mangai Mangawuli Manö-Manö Nono Niha"
+      },
+      "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#VII._Era_Modern:_Kemerdekaan_&_Konsolidasi_(1945_%E2%80%93_1965)"
+    }
+  ]
+}

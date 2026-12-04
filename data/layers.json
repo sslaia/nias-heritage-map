@@ -1,0 +1,121 @@
+{
+  "layers": [
+    {
+      "id": "ancestral-megaliths",
+      "color": "#B45309",
+      "era": "Pre-colonial – Present",
+      "defaultVisible": true,
+      "name": {
+        "en": "Banua Tua & Megalithic Heritage",
+        "id": "Banua Tua & Warisan Megalitik",
+        "nia": "Banua Tua & Warisan Megalitik"
+      },
+      "description": {
+        "en": "Ancestral hilltop villages (banua), traditional chiefs' houses (Omo Sebua), stone plazas, and megalithic monuments rooted in Nias cosmology.",
+        "id": "Desa adat di puncak bukit (banua), rumah besar bangsawan (Omo Sebua), halaman batu, dan situs megalitik yang berakar pada kosmologi Nias.",
+        "nia": "Desa adat di puncak bukit (banua), rumah besar bangsawan (Omo Sebua), halaman batu, dan situs megalitik yang berakar pada kosmologi Nias."
+      },
+      "sources": [
+        {
+          "type": "wikipedia",
+          "label": "Omo Sebua — Wikipedia Li Niha",
+          "url": "https://nia.wikipedia.org/wiki/Omo_Sebua"
+        },
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Architecture & Megalithic Studies",
+          "url": "https://arsip.ononiha.org/"
+        },
+        {
+          "type": "hoho",
+          "label": "Hoho — Oral Poetry on Nias Wikipedia",
+          "url": "https://nia.wikipedia.org/wiki/Hoho"
+        }
+      ]
+    },
+    {
+      "id": "slave-trade-fortified",
+      "color": "#991B1B",
+      "era": "17th – early 20th c.",
+      "defaultVisible": true,
+      "name": {
+        "en": "Fortified Hilltop Banua & Slave Trade Era",
+        "id": "Banua Benteng Bukit & Era Perdagangan Budak",
+        "nia": "Banua Benteng Bukit & Era Perdagangan Budak"
+      },
+      "description": {
+        "en": "Fortified hilltop settlements, watchtowers, captivity sites, and coastal exchange routes tied to inter-village conflict and the Acehnese & colonial slave trade.",
+        "id": "Permukiman berbenteng di puncak bukit, menara pengawas, tempat penahanan tawanan, serta jalur perdagangan budak dengan pedagang Aceh dan kolonial.",
+        "nia": "Permukiman berbenteng di puncak bukit, menara pengawas, tempat penahanan tawanan, serta jalur perdagangan budak dengan pedagang Aceh dan kolonial."
+      },
+      "sources": [
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Historical Accounts of Slavery in Nias",
+          "url": "https://arsip.ononiha.org/"
+        },
+        {
+          "type": "wikibooks",
+          "label": "Raw Primary Texts — Wikibuku Li Niha",
+          "url": "https://nia.wikibooks.org/"
+        }
+      ]
+    },
+    {
+      "id": "missionary-colonial",
+      "color": "#1D4ED8",
+      "era": "1865 – 1940",
+      "defaultVisible": true,
+      "name": {
+        "en": "Missionary & Colonial Encounters",
+        "id": "Pertemuan Misionaris & Masa Kolonial",
+        "nia": "Pertemuan Misionaris & Masa Kolonial"
+      },
+      "description": {
+        "en": "Rhenish Missionary Society (RMG) stations, early Christian conversions, Dutch colonial posts, and journeys documented in 19th–20th century reports — read critically alongside Nias sources.",
+        "id": "Pos penginjilan Rheinische Missionsgesellschaft (RMG), awal masuknya kekristenan, pos kolonial Belanda, dan catatan perjalanan abad ke-19–20 yang dibaca secara kritis bersama sumber asli Nias.",
+        "nia": "Pos penginjilan Rheinische Missionsgesellschaft (RMG), awal masuknya kekristenan, pos kolonial Belanda, dan catatan perjalanan abad ke-19–20 yang dibaca secara kritis bersama sumber asli Nias."
+      },
+      "sources": [
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — RMG Reports & Colonial Literature",
+          "url": "https://arsip.ononiha.org/"
+        },
+        {
+          "type": "wikipedia",
+          "label": "Tanö Niha — Wikipedia Li Niha",
+          "url": "https://nia.wikipedia.org/wiki/Tan%C3%B6_Niha"
+        }
+      ]
+    },
+    {
+      "id": "oral-tradition-hoho",
+      "color": "#0F766E",
+      "era": "Timeless / Oral Archive",
+      "defaultVisible": true,
+      "name": {
+        "en": "Hoho & Primary Nias Sources",
+        "id": "Hoho & Sumber Primer Asli Nias",
+        "nia": "Hoho & Sumber Primer Asli Nias"
+      },
+      "description": {
+        "en": "Places directly linked to original hoho chants on Nias Wikipedia and raw Li Niha texts on Nias Wikibooks, enabling readers to compare Nias voices against outside literature.",
+        "id": "Tempat-tempat yang terhubung langsung dengan teks hoho asli di Wikipedia Nias dan sumber mentah berbahasa Nias di Wikibuku Nias untuk membandingkan suara asli Nias dengan literatur luar.",
+        "nia": "Tempat-tempat yang terhubung langsung dengan teks hoho asli di Wikipedia Nias dan sumber mentah berbahasa Nias di Wikibuku Nias untuk membandingkan suara asli Nias dengan literatur luar."
+      },
+      "sources": [
+        {
+          "type": "hoho",
+          "label": "Hoho — Original Texts on Wikipedia Li Niha",
+          "url": "https://nia.wikipedia.org/wiki/Hoho"
+        },
+        {
+          "type": "wikibooks",
+          "label": "Nias Primary Source Corpus — Wikibuku Li Niha",
+          "url": "https://nia.wikibooks.org/"
+        }
+      ]
+    }
+  ]
+}

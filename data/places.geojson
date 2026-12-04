@@ -1,0 +1,352 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "lahusa",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [97.514732, 0.918591]
+      },
+      "properties": {
+        "id": "lahusa",
+        "name_nia": "Lahusa (Sirombu)",
+        "pronunciation": "la-hu-sa",
+        "alt_names": ["Lahusa, Sirombu", "Lahusa (Nias Barat)", "Lahusa (RMG)"],
+        "place_type": "village",
+        "precision": "exact",
+        "year": 1900,
+        "timeline_id": "1900-krumm",
+        "layers": ["missionary-colonial"],
+        "nia_wiki_title": "Lahusa, Sirombu",
+        "summary": {
+          "en": "Settlement in Sirombu District (West Nias) where Rhenish missionary Ewald Krumm was stationed around 1900, serving as the departure point for his inland journey across the western foothills toward Sisarahili and Lölöwa'u.",
+          "id": "Permukiman di Kecamatan Sirombu (Nias Barat) tempat misionaris RMG Ewald Krumm bertugas sekitar tahun 1900, yang menjadi titik awal perjalanannya melintasi perbukitan menuju Sisarahili dan Lölöwa'u.",
+          "nia": "Banua ba Kecamatan Sirombu (Nias Barat) nahia halöŵö misionaris RMG Ewald Krumm ambö töra döfi 1900, moroi heza ibörögö wofanönia lumalö ba Sisarahili ba Lölöwa'u."
+        },
+        "critical_note": {
+          "en": "Note the geographic distinction: this is Lahusa in Sirombu District (West Nias), not Kecamatan Lahusa in southeastern Nias. Missionary reports from Lahusa also framed inland villages through European preconceptions; comparing them with local clan histories and Li Niha primary texts helps restore the political and diplomatic motives of local chiefs.",
+          "id": "Perhatikan perbedaan geografisnya: ini adalah Lahusa di Kecamatan Sirombu (Nias Barat), bukan Kecamatan Lahusa di Nias bagian tenggara. Laporan misionaris dari Lahusa juga kerap memandang desa pedalaman melalui kacamata Eropa; membandingkannya dengan sejarah marga setempat dan teks primer Li Niha membantu memulihkan konteks politik para kepala adat.",
+          "nia": "Perhatikan perbedaan geografisnya: ini adalah Lahusa di Kecamatan Sirombu (Nias Barat), bukan Kecamatan Lahusa di Nias bagian tenggara. Laporan misionaris dari Lahusa juga kerap memandang desa pedalaman melalui kacamata Eropa; membandingkannya dengan sejarah marga setempat dan teks primer Li Niha membantu memulihkan konteks politik para kepala adat."
+        },
+        "media": [],
+        "sources": [
+          {
+            "type": "wikipedia",
+            "label": "Lahusa, Sirombu — Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Lahusa,_Sirombu"
+          },
+          {
+            "type": "wikipedia",
+            "label": "Kecamatan Sirombu — Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Kecamatan_Sirombu"
+          },
+          {
+            "type": "arsip",
+            "label": "Arsip Ono Niha — RMG Missionary Reports (Lahusa)",
+            "url": "https://arsip.ononiha.org/"
+          },
+          {
+            "type": "wikibooks",
+            "label": "Primary Missionary & Local Accounts — Wikibuku Li Niha",
+            "url": "https://nia.wikibooks.org/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sisarahili",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [97.5675633, 0.8996878]
+      },
+      "properties": {
+        "id": "sisarahili",
+        "name_nia": "Sisarahili",
+        "pronunciation": "si-sa-ra-hi-li",
+        "alt_names": ["Sisarahili (Lölöwa'u)", "Sisarahili (Hilltop Banua)"],
+        "place_type": "historical_site",
+        "precision": "historical_site",
+        "year": 1900,
+        "timeline_id": "1900-krumm",
+        "layers": ["slave-trade-fortified", "missionary-colonial"],
+        "nia_wiki_title": "Sisarahili",
+        "summary": {
+          "en": "Hilltop banua between Lahusa (Sirombu) and Lölöwa'u where Ewald Krumm stopped in 1900 to visit Siŵahumola in his hilltop house with its tall captivity tower, where captives were held before being sold to Acehnese slave traders.",
+          "id": "Banua di puncak bukit antara Lahusa (Sirombu) dan Lölöwa'u tempat Ewald Krumm singgah pada tahun 1900 untuk mengunjungi Siŵahumola di rumahnya di atas bukit yang memiliki menara tinggi tempat menahan tawanan sebelum dijual kepada pedagang budak Aceh.",
+          "nia": "Banua ba zuzu hili ba gotalua Lahusa (Sirombu) ba Lölöwa'u nahia wa'asindro Ewald Krumm me 1900 ba wamaigi Siŵahumola ba nomonia si so malige salawa nahia wanaha sawuyu fatua lö lafamawa khö ndra sogale Aceh."
+        },
+        "critical_note": {
+          "en": "Notice the spelling of Siŵahumola (with ŵ, pronounced as a bilabial/labiodental glide distinct from Indonesian 'w'). Official maps and colonial texts routinely drop Li Niha diacritics, obscuring pronunciation and historical memory.",
+          "id": "Perhatikan ejaan Siŵahumola (dengan huruf ŵ yang berbeda pelafalannya dari 'w' biasa). Peta resmi dan teks kolonial kerap menghilangkan diakritik Li Niha sehingga mengaburkan pelafalan dan memori sejarah setempat.",
+          "nia": "Perhatikan ejaan Siŵahumola (dengan huruf ŵ yang berbeda pelafalannya dari 'w' biasa). Peta resmi dan teks kolonial kerap menghilangkan diakritik Li Niha sehingga mengaburkan pelafalan dan memori sejarah setempat."
+        },
+        "media": [],
+        "sources": [
+          {
+            "type": "wikipedia",
+            "label": "Sisarahili — Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Sisarahili"
+          },
+          {
+            "type": "arsip",
+            "label": "Arsip Ono Niha — Krumm's 1900 Account & Slave Trade Archive",
+            "url": "https://arsip.ononiha.org/"
+          },
+          {
+            "type": "wikibooks",
+            "label": "Raw Source Transcripts — Wikibuku Li Niha",
+            "url": "https://nia.wikibooks.org/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lolowau",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [97.5835142, 0.9037847]
+      },
+      "properties": {
+        "id": "lolowau",
+        "name_nia": "Lölöwa'u",
+        "pronunciation": "lɔ-lɔ-wa-ʔu",
+        "alt_names": ["Lolowau (Official ID)", "Lölöwau (Colonial)"],
+        "place_type": "village",
+        "precision": "exact",
+        "year": 1900,
+        "timeline_id": "1900-krumm",
+        "layers": ["missionary-colonial", "oral-tradition-hoho"],
+        "nia_wiki_title": "Kecamatan Lölöwa'u",
+        "summary": {
+          "en": "Inland hub in South Nias where Ewald Krumm received 125 people into Christianity in 1900, including Chief Fadoli together with his 30 wives — a turning point in inland Nias history.",
+          "id": "Pusat pedalaman di Nias Selatan tempat Ewald Krumm menerima 125 orang ke dalam agama Kristen pada tahun 1900, termasuk kepala adat Fadoli bersama 30 istrinya — sebuah titik balik penting dalam sejarah pedalaman Nias.",
+          "nia": "Pusat pedalaman di Nias Selatan tempat Ewald Krumm menerima 125 orang ke dalam agama Kristen pada tahun 1900, termasuk kepala adat Fadoli bersama 30 istrinya — sebuah titik balik penting dalam sejarah pedalaman Nias."
+        },
+        "critical_note": {
+          "en": "Written 'Lolowau' in official Indonesian orthography, which hides both the 'ö' vowel and the glottal stop in wa'u. In historical literature, Chief Fadoli's 30 wives are often sensationalized without explaining how marriage alliances functioned in Nias öri diplomacy.",
+          "id": "Dalam ejaan resmi Indonesia ditulis 'Lolowau', yang menghilangkan vokal 'ö' dan bunyi hamzah pada wa'u. Dalam literatur sejarah, 30 istri Kepala Adat Fadoli kerap disensasionalisasi tanpa menjelaskan fungsi aliansi perkawinan dalam diplomasi öri di Nias.",
+          "nia": "Dalam ejaan resmi Indonesia ditulis 'Lolowau', yang menghilangkan vokal 'ö' dan bunyi hamzah pada wa'u. Dalam literatur sejarah, 30 istri Kepala Adat Fadoli kerap disensasionalisasi tanpa menjelaskan fungsi aliansi perkawinan dalam diplomasi öri di Nias."
+        },
+        "media": [],
+        "sources": [
+          {
+            "type": "wikipedia",
+            "label": "Kecamatan Lölöwa'u — Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Kecamatan_L%C3%B6l%C3%B6wa%27u"
+          },
+          {
+            "type": "arsip",
+            "label": "Arsip Ono Niha — Lölöwa'u & Ewald Krumm (1900)",
+            "url": "https://arsip.ononiha.org/"
+          },
+          {
+            "type": "wikibooks",
+            "label": "Primary Texts on Early Inland Conversions — Wikibuku Li Niha",
+            "url": "https://nia.wikibooks.org/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bawomataluo",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [97.7704, 0.6143]
+      },
+      "properties": {
+        "id": "bawomataluo",
+        "name_nia": "Bawömataluo",
+        "pronunciation": "ba-wɔ-ma-ta-lu-o",
+        "alt_names": ["Bawomataluo (Official ID)", "Bawömataluo ('Sun Hill')"],
+        "place_type": "village",
+        "precision": "exact",
+        "year": 1500,
+        "timeline_id": "1500-megaliths",
+        "layers": ["ancestral-megaliths", "oral-tradition-hoho"],
+        "nia_wiki_title": "Bawömataluo",
+        "summary": {
+          "en": "Renowned fortified hilltop banua ('Hill of the Sun') in South Nias, preserving the monumental Omo Sebua chief's house, megalithic stone plazas (ewali), and hombo batu tradition.",
+          "id": "Banua berbenteng di puncak bukit ('Bukit Matahari') yang termasyhur di Nias Selatan, melestarikan Omo Sebua, halaman batu megalitik (ewali), dan tradisi hombo batu.",
+          "nia": "Banua berbenteng di puncak bukit ('Bukit Matahari') yang termasyhur di Nias Selatan, melestarikan Omo Sebua, halaman batu megalitik (ewali), dan tradisi hombo batu."
+        },
+        "critical_note": {
+          "en": "Bawö (hill) + mataluo (sun): dropping 'ö' to 'o' in 'Bawomataluo' breaks the transparent Li Niha compound word. Reading original hoho chants reveals the deep genealogical and ceremonial architecture behind the village layout.",
+          "id": "Bawö (bukit) + mataluo (matahari): penghilangan huruf 'ö' menjadi 'o' pada 'Bawomataluo' memutus keterbacaan kata majemuk Li Niha. Membaca teks hoho asli mengungkap silsilah dan tata ruang seremonial di balik tata letak desa ini.",
+          "nia": "Bawö (bukit) + mataluo (matahari): penghilangan huruf 'ö' menjadi 'o' pada 'Bawomataluo' memutus keterbacaan kata majemuk Li Niha. Membaca teks hoho asli mengungkap silsilah dan tata ruang seremonial di balik tata letak desa ini."
+        },
+        "media": [
+          {
+            "commons_file": "File:COLLECTIE TROPENMUSEUM Een adathuis met megalieten in Bawomataloewo TMnr 60045357.jpg",
+            "caption": {
+              "en": "Historical photograph of a traditional house and megaliths in Bawömataluo (Tropenmuseum / Wikimedia Commons)",
+              "id": "Foto bersejarah rumah adat dan megalit di Bawömataluo (Tropenmuseum / Wikimedia Commons)",
+              "nia": "Foto waö-waö omo hada ba gowe megalit ba Bawömataluo (Tropenmuseum / Wikimedia Commons)"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "type": "wikipedia",
+            "label": "Bawömataluo — Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Baw%C3%B6mataluo"
+          },
+          {
+            "type": "commons",
+            "label": "Bawömataluo Historical Photos — Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/Category:Baw%C3%B6mataluo"
+          },
+          {
+            "type": "hoho",
+            "label": "Hoho — Oral Tradition & Chants on Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Hoho"
+          },
+          {
+            "type": "arsip",
+            "label": "Arsip Ono Niha — South Nias Architecture & Ethnography",
+            "url": "https://arsip.ononiha.org/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gomo",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [97.8071, 0.8544]
+      },
+      "properties": {
+        "id": "gomo",
+        "name_nia": "Gomo (Börönadu)",
+        "pronunciation": "go-mo / bɔ-rɔ-na-du",
+        "alt_names": ["Gomo (Official ID)", "Boronadu", "Orahili Gomo"],
+        "place_type": "village",
+        "precision": "approximate",
+        "year": 1200,
+        "timeline_id": "1200-boronadu",
+        "layers": ["ancestral-megaliths", "oral-tradition-hoho"],
+        "nia_wiki_title": "Kecamatan Gomo",
+        "summary": {
+          "en": "Central highland river basin revered in Nias hoho tradition as the ancestral cradle of Ono Niha civilization (Börönadu) and home to dense megalithic sanctuaries.",
+          "id": "Lembah dataran tinggi di pedalaman yang dihormati dalam tradisi hoho sebagai asal-usul peradaban Ono Niha (Börönadu) dan pusat situs megalitik tua.",
+          "nia": "Lembah dataran tinggi di pedalaman yang dihormati dalam tradisi hoho sebagai asal-usul peradaban Ono Niha (Börönadu) dan pusat situs megalitik tua."
+        },
+        "critical_note": {
+          "en": "Colonial ethnographers often misread hoho creation and migration narratives from Gomo/Börönadu as mere 'folklore' or distorted them in translation. Providing raw Li Niha hoho texts lets readers examine the indigenous cosmology directly.",
+          "id": "Etnografer kolonial kerap salah menafsirkan narasi penciptaan dan migrasi hoho dari Gomo/Börönadu sebagai sekadar 'dongeng' atau menerjemahkannya secara keliru. Menyajikan teks hoho asli Li Niha memungkinkan pembaca mengkaji kosmologi asli secara langsung.",
+          "nia": "Etnografer kolonial kerap salah menafsirkan narasi penciptaan dan migrasi hoho dari Gomo/Börönadu sebagai sekadar 'dongeng' atau menerjemahkannya secara keliru. Menyajikan teks hoho asli Li Niha memungkinkan pembaca mengkaji kosmologi asli secara langsung."
+        },
+        "sources": [
+          {
+            "type": "wikipedia",
+            "label": "Kecamatan Gomo — Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Kecamatan_Gomo"
+          },
+          {
+            "type": "hoho",
+            "label": "Hoho — Creation & Ancestral Chants on Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Hoho"
+          },
+          {
+            "type": "wikibooks",
+            "label": "Raw Hoho & Oral Texts — Wikibuku Li Niha",
+            "url": "https://nia.wikibooks.org/"
+          },
+          {
+            "type": "arsip",
+            "label": "Arsip Ono Niha — Gomo & Börönadu Literature",
+            "url": "https://arsip.ononiha.org/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gunungsitoli",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [97.6170, 1.2833]
+      },
+      "properties": {
+        "id": "gunungsitoli",
+        "name_nia": "Gunungsitoli",
+        "pronunciation": "gu-nung-si-to-li",
+        "alt_names": ["Kota Gunungsitoli", "Goenoeng Sitoli (Colonial Dutch)"],
+        "place_type": "town",
+        "precision": "exact",
+        "year": 1865,
+        "timeline_id": "1865-denninger",
+        "layers": ["missionary-colonial", "slave-trade-fortified"],
+        "nia_wiki_title": "Kota Gunungsitoli",
+        "summary": {
+          "en": "Historic northeastern port town, primary Dutch colonial administrative seat, and first permanent station of the Rhenish Missionary Society (1865).",
+          "id": "Kota pelabuhan bersejarah di timur laut Nias, pusat pemerintahan kolonial Belanda, serta stasiun permanen pertama Rheinische Missionsgesellschaft (1865).",
+          "nia": "Kota pelabuhan bersejarah di timur laut Nias, pusat pemerintahan kolonial Belanda, serta stasiun permanen pertama Rheinische Missionsgesellschaft (1865)."
+        },
+        "critical_note": {
+          "en": "Much of the 19th-century published literature on Nias was written from the coastal vantage point of Gunungsitoli, often generalizing North Nias dialects and customs to the whole island.",
+          "id": "Sebagian besar literatur abad ke-19 tentang Nias ditulis dari sudut pandang pesisir Gunungsitoli, yang sering menggeneralisasi dialek dan adat Nias Utara untuk seluruh pulau.",
+          "nia": "Sebagian besar literatur abad ke-19 tentang Nias ditulis dari sudut pandang pesisir Gunungsitoli, yang sering menggeneralisasi dialek dan adat Nias Utara untuk seluruh pulau."
+        },
+        "sources": [
+          {
+            "type": "wikipedia",
+            "label": "Kota Gunungsitoli — Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Kota_Gunungsitoli"
+          },
+          {
+            "type": "arsip",
+            "label": "Arsip Ono Niha — Colonial & Missionary Records",
+            "url": "https://arsip.ononiha.org/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "telukdalam",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [97.8197, 0.5694]
+      },
+      "properties": {
+        "id": "telukdalam",
+        "name_nia": "Telukdalam (Luahagundre)",
+        "pronunciation": "te-luk-da-lam",
+        "alt_names": ["Teluk Dalam (Official ID)", "Teloek Dalam (Colonial)"],
+        "place_type": "town",
+        "precision": "exact",
+        "year": 1790,
+        "timeline_id": "1790-slave-trade",
+        "layers": ["missionary-colonial", "slave-trade-fortified"],
+        "nia_wiki_title": "Telukdalam",
+        "summary": {
+          "en": "Deep natural harbor in southern Nias that served as a major maritime gateway for regional trade, Dutch military expeditions, and later administration.",
+          "id": "Pelabuhan alam yang dalam di Nias bagian selatan yang menjadi gerbang maritim utama bagi perdagangan regional, ekspedisi militer Belanda, dan administrasi modern.",
+          "nia": "Pelabuhan alam yang dalam di Nias bagian selatan yang menjadi gerbang maritim utama bagi perdagangan regional, ekspedisi militer Belanda, dan administrasi modern."
+        },
+        "critical_note": {
+          "en": "Coastal trade harbors like Telukdalam connect inland South Nias narratives with wider Indian Ocean networks — including Acehnese, Minangkabau, and European vessels.",
+          "id": "Pelabuhan dagang pesisir seperti Telukdalam menghubungkan kisah pedalaman Nias Selatan dengan jejaring Samudra Hindia yang lebih luas — termasuk kapal Aceh, Minangkabau, dan Eropa.",
+          "nia": "Pelabuhan dagang pesisir seperti Telukdalam menghubungkan kisah pedalaman Nias Selatan dengan jejaring Samudra Hindia yang lebih luas — termasuk kapal Aceh, Minangkabau, dan Eropa."
+        },
+        "sources": [
+          {
+            "type": "wikipedia",
+            "label": "Telukdalam — Wikipedia Li Niha",
+            "url": "https://nia.wikipedia.org/wiki/Telukdalam"
+          },
+          {
+            "type": "arsip",
+            "label": "Arsip Ono Niha — South Nias Maritime & Colonial History",
+            "url": "https://arsip.ononiha.org/"
+          }
+        ]
+      }
+    }
+  ]
+}

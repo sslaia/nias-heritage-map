@@ -1,0 +1,586 @@
+import { t, pickLang, getLang } from './i18n.js';
+import { fetchNiasWikipediaSummary } from './wikipedia.js';
+import { fetchCommonsImage, normalizeCommonsFile } from './commons.js';
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function sourceTypeLabel(type) {
+  switch (type) {
+    case 'wikipedia': return t('sourceTypeWikipedia');
+    case 'commons': return t('sourceTypeCommons');
+    case 'hoho': return t('sourceTypeHoho');
+    case 'wikibooks': return t('sourceTypeWikibooks');
+    case 'arsip': return t('sourceTypeArsip');
+    default: return type;
+  }
+}
+
+export function renderSourceCardsHtml(sources = []) {
+  if (!sources.length) return '';
+  return `
+    <div class="sources-list">
+      ${sources
+        .map((src) => {
+          const commonsFile =
+            src.type === 'commons'
+              ? normalizeCommonsFile(src.commons_file || src.url)
+              : null;
+          return `
+          <a class="source-link-card" href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="source-link-main">
+              ${
+                commonsFile
+                  ? `<span class="source-commons-thumb-slot" data-commons-mini="${escapeHtml(commonsFile)}"></span>`
+                  : ''
+              }
+              <div class="source-link-left">
+                <span class="source-badge ${escapeHtml(src.type)}">${escapeHtml(sourceTypeLabel(src.type))}</span>
+                <span class="source-label">${escapeHtml(src.label)}</span>
+              </div>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+        `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+export function renderMediaGalleryHtml(media = []) {
+  if (!media?.length) return '';
+  const lang = getLang();
+
+  return `
+    <div class="media-gallery">
+      ${media
+        .map((item, idx) => {
+          const fileTitle = normalizeCommonsFile(item.commons_file || item.url);
+          const caption = typeof item.caption === 'string' ? item.caption : pickLang(item.caption, lang);
+          const fallbackUrl =
+            item.url ||
+            (fileTitle
+              ? `https://commons.wikimedia.org/wiki/${encodeURIComponent(fileTitle.replace(/ /g, '_'))}`
+              : 'https://commons.wikimedia.org/');
+
+          return `
+            <figure
+              class="commons-media-card"
+              data-commons-file="${escapeHtml(fileTitle || '')}"
+              data-media-idx="${idx}"
+              data-caption="${escapeHtml(caption)}"
+            >
+              <button
+                type="button"
+                class="commons-thumb-btn"
+                data-lightbox-trigger
+                disabled
+                aria-label="${escapeHtml(t('mediaOpenPreview'))}"
+              >
+                <div class="commons-thumb-placeholder">
+                  <span>${escapeHtml(t('mediaLoading'))}</span>
+                </div>
+              </button>
+              <figcaption class="commons-media-caption">
+                ${caption ? `<p class="commons-caption-text">${escapeHtml(caption)}</p>` : ''}
+                <div class="commons-media-footer">
+                  <span class="commons-attribution" data-commons-attr></span>
+                  <a
+                    class="commons-page-link"
+                    href="${escapeHtml(fallbackUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-commons-link
+                  >
+                    ${escapeHtml(t('sourceTypeCommons'))} ↗
+                  </a>
+                </div>
+              </figcaption>
+            </figure>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+export async function hydrateCommonsMedia(container) {
+  if (!container) return;
+
+  // 1. Hydrate full archival photo gallery cards
+  const cards = Array.from(container.querySelectorAll('.commons-media-card[data-commons-file]'));
+  await Promise.all(
+    cards.map(async (card) => {
+      const fileTitle = card.dataset.commonsFile;
+      if (!fileTitle) return;
+
+      const info = await fetchCommonsImage(fileTitle, { width: 560 });
+      if (!card.isConnected) return;
+
+      const btn = card.querySelector('[data-lightbox-trigger]');
+      const attrEl = card.querySelector('[data-commons-attr]');
+      const linkEl = card.querySelector('[data-commons-link]');
+
+      if (info?.pageUrl && linkEl) {
+        linkEl.href = info.pageUrl;
+      }
+
+      if (info?.exists && info.thumbUrl) {
+        btn.disabled = false;
+        btn.innerHTML = `
+          <img class="commons-thumb-img" src="${escapeHtml(info.thumbUrl)}" alt="${escapeHtml(card.dataset.caption || info.fileTitle)}" loading="lazy" />
+          <span class="commons-zoom-pill">${escapeHtml(t('mediaEnlarge'))}</span>
+        `;
+
+        const credits = [info.artist, info.license].filter(Boolean).join(' · ');
+        if (attrEl) attrEl.textContent = credits || info.fileTitle.replace(/^File:/i, '');
+
+        btn.addEventListener('click', () => {
+          openMediaLightbox({
+            imageUrl: info.fullUrl || info.thumbUrl,
+            caption: card.dataset.caption || info.fileTitle.replace(/^File:/i, ''),
+            attribution: credits,
+            pageUrl: info.pageUrl,
+          });
+        });
+      } else {
+        btn.disabled = true;
+        btn.innerHTML = `
+          <div class="commons-thumb-placeholder unavailable">
+            <span>${escapeHtml(t('mediaUnavailable'))}</span>
+          </div>
+        `;
+        if (attrEl) attrEl.textContent = fileTitle.replace(/^File:/i, '');
+      }
+    })
+  );
+
+  // 2. Hydrate compact mini-thumbnails inside type:"commons" source links
+  const miniSlots = Array.from(container.querySelectorAll('[data-commons-mini]'));
+  await Promise.all(
+    miniSlots.map(async (slot) => {
+      const fileTitle = slot.dataset.commonsMini;
+      if (!fileTitle) return;
+      const info = await fetchCommonsImage(fileTitle, { width: 120 });
+      if (!slot.isConnected || !info?.exists || !info.thumbUrl) return;
+      slot.innerHTML = `<img class="source-commons-mini-img" src="${escapeHtml(info.thumbUrl)}" alt="" loading="lazy" />`;
+      slot.classList.add('loaded');
+    })
+  );
+}
+
+export function openMediaLightbox({ imageUrl, caption, attribution, pageUrl }) {
+  const modal = document.getElementById('media-lightbox');
+  const imgEl = document.getElementById('lightbox-img');
+  const captionEl = document.getElementById('lightbox-caption');
+  const creditEl = document.getElementById('lightbox-credit');
+  const linkEl = document.getElementById('lightbox-commons-link');
+  if (!modal || !imgEl) return;
+
+  imgEl.src = imageUrl;
+  imgEl.alt = caption || '';
+  captionEl.textContent = caption || '';
+  creditEl.textContent = attribution || '';
+  if (linkEl) {
+    linkEl.href = pageUrl || 'https://commons.wikimedia.org/';
+    linkEl.textContent = `${t('mediaViewOnCommons')} ↗`;
+  }
+
+  modal.classList.remove('hidden');
+}
+
+export function closeMediaLightbox() {
+  const modal = document.getElementById('media-lightbox');
+  const imgEl = document.getElementById('lightbox-img');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  if (imgEl) imgEl.src = '';
+}
+
+export function bindLightboxEvents() {
+  const modal = document.getElementById('media-lightbox');
+  const closeBtn = document.getElementById('btn-close-lightbox');
+
+  closeBtn?.addEventListener('click', closeMediaLightbox);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeMediaLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeMediaLightbox();
+    }
+  });
+}
+
+export function applyStaticTranslations(terrainEnabled) {
+  document.getElementById('app-title').textContent = t('appTitle');
+  document.getElementById('app-subtitle').textContent = t('appSubtitle');
+  document.getElementById('search-input').placeholder = t('searchPlaceholder');
+  document.getElementById('label-timeline').textContent = t('timelineToggle');
+  document.getElementById('label-terrain').textContent = terrainEnabled ? t('terrain3D') : t('terrain2D');
+  document.getElementById('label-reset').textContent = t('resetView');
+  document.getElementById('tab-layers').textContent = t('tabLayers');
+  document.getElementById('tab-journeys').textContent = t('tabJourneys');
+  document.getElementById('layers-intro').textContent = t('layersIntro');
+  document.getElementById('journeys-intro').textContent = t('journeysIntro');
+  document.getElementById('legend-title').textContent = t('mapLegendTitle');
+  document.getElementById('legend-building').textContent = t('legendBuilding');
+  document.getElementById('legend-route').textContent = t('legendRoute');
+
+  const noticeEl = document.getElementById('nia-notice');
+  const noticeText = t('niaTranslationNotice');
+  if (noticeText) {
+    noticeEl.textContent = noticeText;
+    noticeEl.classList.remove('hidden');
+  } else {
+    noticeEl.classList.add('hidden');
+  }
+}
+
+export function renderLayersPanel({ layers, activeLayerIds, places, onToggleLayer }) {
+  const container = document.getElementById('layers-list');
+  const lang = getLang();
+
+  container.innerHTML = layers
+    .map((layer) => {
+      const checked = activeLayerIds.has(layer.id);
+      const count = places.features.filter((f) => (f.properties.layers || []).includes(layer.id)).length;
+
+      return `
+        <article class="layer-card ${checked ? '' : 'inactive'}">
+          <div class="layer-header">
+            <div class="layer-title-wrap">
+              <span class="layer-dot" style="background:${escapeHtml(layer.color)}"></span>
+              <div>
+                <h3 class="layer-name">${escapeHtml(pickLang(layer.name, lang))}</h3>
+                <div class="layer-meta">
+                  <span>${escapeHtml(layer.era)}</span>
+                  <span>·</span>
+                  <span>${escapeHtml(t('placesCount', { count }))}</span>
+                </div>
+              </div>
+            </div>
+            <label class="switch" aria-label="${escapeHtml(pickLang(layer.name, lang))}">
+              <input type="checkbox" data-layer-id="${escapeHtml(layer.id)}" ${checked ? 'checked' : ''} />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="layer-desc">${escapeHtml(pickLang(layer.description, lang))}</p>
+          ${
+            layer.sources?.length
+              ? `
+                <details class="layer-sources-details">
+                  <summary>${escapeHtml(t('layerSourcesToggle'))} (${layer.sources.length})</summary>
+                  <div class="layer-sources-list">
+                    ${renderSourceCardsHtml(layer.sources)}
+                  </div>
+                </details>
+              `
+              : ''
+          }
+        </article>
+      `;
+    })
+    .join('');
+
+  container.querySelectorAll('input[data-layer-id]').forEach((input) => {
+    input.addEventListener('change', () => {
+      onToggleLayer(input.dataset.layerId, input.checked);
+    });
+  });
+
+  hydrateCommonsMedia(container);
+}
+
+export function renderJourneysCatalog({ itineraries, onStartItinerary }) {
+  const listEl = document.getElementById('journeys-list');
+  const lang = getLang();
+
+  listEl.innerHTML = itineraries
+    .map(
+      (itin) => `
+      <article class="journey-card" style="border-left-color:${escapeHtml(itin.color || '#B45309')}">
+        <span class="journey-year-badge">${escapeHtml(itin.year)}</span>
+        <h3>${escapeHtml(pickLang(itin.title, lang))}</h3>
+        <p class="journey-route-subtitle">${escapeHtml(pickLang(itin.subtitle, lang))}</p>
+        <button class="primary-btn" data-itinerary-id="${escapeHtml(itin.id)}">
+          ${escapeHtml(t('startJourney'))}
+        </button>
+      </article>
+    `
+    )
+    .join('');
+
+  listEl.querySelectorAll('button[data-itinerary-id]').forEach((btn) => {
+    btn.addEventListener('click', () => onStartItinerary(btn.dataset.itineraryId));
+  });
+}
+
+export function renderJourneyPlayer({ itinerary, stepIndex, onStepChange, onExit }) {
+  const catalogEl = document.getElementById('journeys-catalog');
+  const playerEl = document.getElementById('journey-player');
+  const lang = getLang();
+
+  if (!itinerary) {
+    catalogEl.classList.remove('hidden');
+    playerEl.classList.add('hidden');
+    playerEl.innerHTML = '';
+    return;
+  }
+
+  catalogEl.classList.add('hidden');
+  playerEl.classList.remove('hidden');
+
+  const stop = itinerary.stops[stepIndex];
+  const total = itinerary.stops.length;
+
+  playerEl.innerHTML = `
+    <button class="journey-back-btn" id="btn-exit-journey">← ${escapeHtml(t('exitJourney'))}</button>
+    <div class="journey-header-box">
+      <span class="journey-year-badge">${escapeHtml(itinerary.year)}</span>
+      <h3>${escapeHtml(pickLang(itinerary.title, lang))}</h3>
+      <p class="journey-summary">${escapeHtml(pickLang(itinerary.summary, lang))}</p>
+    </div>
+
+    <div class="stop-dots">
+      ${itinerary.stops
+        .map(
+          (s, idx) => `
+          <button class="stop-dot-btn ${idx === stepIndex ? 'active' : ''}" data-step-idx="${idx}">
+            ${s.step}. ${escapeHtml(s.short_label || s.place_id || '')}
+          </button>
+        `
+        )
+        .join('')}
+    </div>
+
+    <div class="stop-card">
+      <div class="stop-date">${escapeHtml(stop.date_label)} · ${escapeHtml(t('stepIndicator', { current: stepIndex + 1, total }))}</div>
+      <h4>${escapeHtml(pickLang(stop.title, lang))}</h4>
+      <p class="stop-narrative">${escapeHtml(pickLang(stop.narrative, lang))}</p>
+
+      ${
+        stop.media?.length
+          ? `
+            <div class="stop-media-wrap">
+              <div class="detail-section-title">${escapeHtml(t('mediaSectionTitle'))}</div>
+              ${renderMediaGalleryHtml(stop.media)}
+            </div>
+          `
+          : ''
+      }
+
+      ${
+        stop.critical_reading
+          ? `
+            <div class="critical-box" style="margin-bottom: 12px;">
+              <div class="critical-box-title">${escapeHtml(t('criticalReadingTitle'))}</div>
+              <p>${escapeHtml(pickLang(stop.critical_reading, lang))}</p>
+            </div>
+          `
+          : ''
+      }
+
+      ${stop.sources?.length ? renderSourceCardsHtml(stop.sources) : ''}
+
+      <div class="stop-nav">
+        <button class="secondary-btn" id="btn-prev-stop" ${stepIndex === 0 ? 'disabled' : ''}>
+          ← ${escapeHtml(t('prevStop'))}
+        </button>
+        <button class="secondary-btn" id="btn-next-stop" ${stepIndex === total - 1 ? 'disabled' : ''}>
+          ${escapeHtml(t('nextStop'))} →
+        </button>
+      </div>
+    </div>
+
+    ${
+      itinerary.route_note
+        ? `<p class="route-note"><strong>${escapeHtml(t('routeDisclaimer'))}:</strong> ${escapeHtml(pickLang(itinerary.route_note, lang))}</p>`
+        : ''
+    }
+  `;
+
+  document.getElementById('btn-exit-journey').addEventListener('click', onExit);
+  document.getElementById('btn-prev-stop').addEventListener('click', () => {
+    if (stepIndex > 0) onStepChange(stepIndex - 1);
+  });
+  document.getElementById('btn-next-stop').addEventListener('click', () => {
+    if (stepIndex < total - 1) onStepChange(stepIndex + 1);
+  });
+  playerEl.querySelectorAll('button[data-step-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => onStepChange(Number(btn.dataset.stepIdx)));
+  });
+
+  hydrateCommonsMedia(playerEl);
+}
+
+export async function renderPlaceDetail({ feature, buildings, onZoomBuilding }) {
+  const panel = document.getElementById('detail-panel');
+  const titleEl = document.getElementById('detail-title');
+  const pronEl = document.getElementById('detail-pronunciation');
+  const badgeEl = document.getElementById('detail-precision-badge');
+  const contentEl = document.getElementById('detail-content');
+  const lang = getLang();
+
+  if (!feature) {
+    panel.classList.add('hidden');
+    return;
+  }
+
+  const p = feature.properties;
+  panel.classList.remove('hidden');
+
+  titleEl.textContent = p.name_nia;
+  pronEl.textContent = p.pronunciation ? `${t('pronunciationLabel')}: /${p.pronunciation}/` : '';
+
+  badgeEl.className = `precision-badge ${p.precision || ''}`;
+  badgeEl.textContent =
+    p.precision === 'exact'
+      ? t('precisionExact')
+      : p.precision === 'historical_site'
+      ? t('precisionHistorical')
+      : t('precisionApproximate');
+
+  const placeBuildings = buildings.features.filter((b) => b.properties.place_id === p.id);
+  const combinedMedia = [
+    ...(p.media || []),
+    ...placeBuildings.flatMap((b) => b.properties.media || []),
+  ];
+
+  contentEl.innerHTML = `
+    ${
+      p.alt_names?.length
+        ? `
+          <div>
+            <div class="detail-section-title">${escapeHtml(t('altNamesLabel'))}</div>
+            <div class="alt-names-row">
+              ${p.alt_names.map((n) => `<span class="alt-name-chip">${escapeHtml(n)}</span>`).join('')}
+            </div>
+          </div>
+        `
+        : ''
+    }
+
+    <p class="detail-summary">${escapeHtml(pickLang(p.summary, lang))}</p>
+
+    ${
+      combinedMedia.length
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('mediaSectionTitle'))}</h3>
+            ${renderMediaGalleryHtml(combinedMedia)}
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      p.critical_note
+        ? `
+          <div class="critical-box">
+            <div class="critical-box-title">${escapeHtml(t('criticalNoteTitle'))}</div>
+            <p>${escapeHtml(pickLang(p.critical_note, lang))}</p>
+          </div>
+        `
+        : ''
+    }
+
+    ${
+      placeBuildings.length
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('buildingsSectionTitle'))}</h3>
+            ${placeBuildings
+              .map((b) => {
+                const bp = b.properties;
+                const statusLabel = bp.status === 'extant' ? t('buildingExtant') : t('buildingHistorical');
+                return `
+                  <div class="building-item">
+                    <div>
+                      <span class="building-status ${escapeHtml(bp.status)}">${escapeHtml(statusLabel)}</span>
+                      <h5>${escapeHtml(bp.name_nia)}</h5>
+                      <p>${escapeHtml(pickLang(bp.description, lang))}</p>
+                    </div>
+                    <button class="mini-zoom-btn" data-zoom-bldg="${escapeHtml(bp.id)}">
+                      ${escapeHtml(t('zoomToBuilding'))}
+                    </button>
+                  </div>
+                `;
+              })
+              .join('')}
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      p.nia_wiki_title
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('wikiSectionTitle'))}</h3>
+            <div id="wiki-live-slot">
+              <p class="wiki-extract">${escapeHtml(t('wikiLoading'))}</p>
+            </div>
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      p.sources?.length
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('sourcesSectionTitle'))}</h3>
+            ${renderSourceCardsHtml(p.sources)}
+          </section>
+        `
+        : ''
+    }
+  `;
+
+  contentEl.querySelectorAll('button[data-zoom-bldg]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const bldg = buildings.features.find((b) => b.properties.id === btn.dataset.zoomBldg);
+      if (bldg && onZoomBuilding) onZoomBuilding(bldg);
+    });
+  });
+
+  // Hydrate Wikimedia Commons thumbnails & lightbox handlers
+  hydrateCommonsMedia(contentEl);
+
+  // Live fetch from nia.wikipedia.org
+  if (p.nia_wiki_title) {
+    const activePlaceId = p.id;
+    const wiki = await fetchNiasWikipediaSummary(p.nia_wiki_title);
+    const slot = document.getElementById('wiki-live-slot');
+    // Guard against race conditions if user clicked another place while loading
+    if (!slot || titleEl.textContent !== p.name_nia || !activePlaceId) return;
+
+    if (wiki && wiki.extract) {
+      slot.innerHTML = `
+        <div class="wiki-card-body">
+          ${wiki.thumbnail ? `<img class="wiki-thumb" src="${escapeHtml(wiki.thumbnail)}" alt="${escapeHtml(wiki.title)}" />` : ''}
+          <div>
+            <p class="wiki-extract">${escapeHtml(wiki.extract)}</p>
+            <a class="wiki-link" href="${escapeHtml(wiki.url)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(t('wikiReadMore'))}
+            </a>
+          </div>
+        </div>
+      `;
+    } else if (wiki) {
+      slot.innerHTML = `
+        <p class="wiki-extract">${escapeHtml(t('wikiUnavailable'))}</p>
+        <a class="wiki-link" href="${escapeHtml(wiki.url)}" target="_blank" rel="noopener noreferrer">
+          ${escapeHtml(t('wikiReadMore'))}
+        </a>
+      `;
+    }
+  }
+}
