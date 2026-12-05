@@ -61,8 +61,23 @@
         "id": "Perjalanan misionaris sangat bergantung pada pemandu, penerjemah, dan izin diplomasi antar-banua dari masyarakat Nias sendiri — peran yang kerap kurang disorot dalam buletin misi berbahasa Jerman.",
         "nia": "Perjalanan misionaris sangat bergantung pada pemandu, penerjemah, dan izin diplomasi antar-banua dari masyarakat Nias sendiri — peran yang kerap kurang disorot dalam buletin misi berbahasa Jerman."
       },
-      "media": [],
+      "media": [
+        {
+          "commons_file": "File:Ewald Krumm's Mission House in Lahusa, West Nias.png",
+          "caption": {
+            "en": "Ewald Krumm's mission house in Lahusa (Sirombu, West Nias), c. 1900",
+            "id": "Rumah misi Ewald Krumm di Lahusa (Sirombu, Nias Barat), sekitar 1900",
+            "nia": "Omo misi Ewald Krumm ba Lahusa (Sirombu, Nias Barat), ambö töra 1900"
+          }
+        }
+      ],
       "sources": [
+        {
+          "type": "commons",
+          "label": "Ewald Krumm's Mission House in Lahusa — Wikimedia Commons",
+          "commons_file": "File:Ewald Krumm's Mission House in Lahusa, West Nias.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Ewald_Krumm%27s_Mission_House_in_Lahusa,_West_Nias.png"
+        },
         {
           "type": "wikipedia",
           "label": "Lahusa, Sirombu — Wikipedia Li Niha",

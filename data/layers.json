@@ -6,14 +6,14 @@
       "era": "Pre-colonial – Present",
       "defaultVisible": true,
       "name": {
-        "en": "Banua Tua & Megalithic Heritage",
-        "id": "Banua Tua & Warisan Megalitik",
-        "nia": "Banua Tua & Warisan Megalitik"
+        "en": "Hilltop Villages & Megalithic Heritage",
+        "id": "Kampung di Bukit & Warisan Megalitik",
+        "nia": "Banua ba Hili & Batu Ondröita"
       },
       "description": {
-        "en": "Ancestral hilltop villages (banua), traditional chiefs' houses (Omo Sebua), stone plazas, and megalithic monuments rooted in Nias cosmology.",
-        "id": "Desa adat di puncak bukit (banua), rumah besar bangsawan (Omo Sebua), halaman batu, dan situs megalitik yang berakar pada kosmologi Nias.",
-        "nia": "Desa adat di puncak bukit (banua), rumah besar bangsawan (Omo Sebua), halaman batu, dan situs megalitik yang berakar pada kosmologi Nias."
+        "en": "Ancestral hilltop villages, traditional chiefs' houses (Omo Sebua), stone plazas, and megalithic monuments rooted in Nias cosmology.",
+        "id": "Desa tradisional di puncak bukit, rumah besar bangsawan (Omo Sebua), halaman batu, dan situs megalitik yang berakar pada kosmologi Nias.",
+        "nia": "Desa tradisional di puncak bukit, rumah besar bangsawan (Omo Sebua), halaman batu, dan situs megalitik yang berakar pada kosmologi Nias."
       },
       "sources": [
         {
@@ -39,7 +39,7 @@
       "era": "17th – early 20th c.",
       "defaultVisible": true,
       "name": {
-        "en": "Fortified Hilltop Banua & Slave Trade Era",
+        "en": "Fortified Hilltop Villages & Slave Trade Era",
         "id": "Banua Benteng Bukit & Era Perdagangan Budak",
         "nia": "Banua Benteng Bukit & Era Perdagangan Budak"
       },

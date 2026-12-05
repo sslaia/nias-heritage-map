@@ -333,7 +333,7 @@ Any **place** (`data/places.geojson`), **building** (`data/buildings.geojson`), 
 ```json
 "media": [
   {
-    "commons_file": "File:Krumm_Mission_House_Lahusa.jpg",
+    "commons_file": "File:Ewald Krumm's Mission House in Lahusa, West Nias.png",
     "caption": {
       "en": "Ewald Krumm's mission house in Lahusa (Sirombu), c. 1900",
       "id": "Rumah misi Ewald Krumm di Lahusa (Sirombu), sekitar 1900",
@@ -367,7 +367,8 @@ Each item inside `"events": [ ... ]` supports:
   "wiki_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha#V._Kedatangan_Misi_Protestan_&_Pemerintahan_Kolonial_(1865_%E2%80%93_1914)"
 }
 ```
-- **`itinerary_id`** or **`place_id`** (optional): clicking the timeline card jumps straight to that journey or place on the map; clicking the **`↗`** button always opens the Nias Wikipedia timeline section.
+- **`itinerary_id`** or **`place_id`** (optional): clicking the timeline card jumps straight to that journey or place on the map; clicking the **`↗`** button always opens the timeline link for the active language.
+- **Language-specific URLs:** Both top-level `"source_url"` and each event's `"wiki_url"` accept either a single URL string **or** a localized object `{ "en": "...", "id": "...", "nia": "..." }`. If `"en"` or `"id"` is left empty (`""`), it automatically falls back to `"nia"`.
 - **Auto-centering:** Add `"timeline_id": "1900-krumm"` (or `"year": 1900`) to any place or itinerary so interacting with it automatically glides and centers the timeline on that event!
 
 ---

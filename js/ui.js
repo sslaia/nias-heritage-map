@@ -233,6 +233,29 @@ export function applyStaticTranslations(terrainEnabled) {
   document.getElementById('legend-building').textContent = t('legendBuilding');
   document.getElementById('legend-route').textContent = t('legendRoute');
 
+  const drawerTitleEl = document.getElementById('sidebar-drawer-title');
+  if (drawerTitleEl) drawerTitleEl.textContent = t('toggleSidebar');
+  const closeSidebarLabelEl = document.getElementById('label-close-sidebar');
+  if (closeSidebarLabelEl) closeSidebarLabelEl.textContent = t('closePanel');
+  const closeSidebarBtn = document.getElementById('btn-close-sidebar');
+  if (closeSidebarBtn) {
+    closeSidebarBtn.setAttribute('aria-label', t('closeSidebar'));
+    closeSidebarBtn.title = t('closeSidebar');
+  }
+  const toggleSidebarBtn = document.getElementById('btn-toggle-sidebar');
+  if (toggleSidebarBtn) {
+    toggleSidebarBtn.title = t('toggleSidebar');
+  }
+  const langToggleBtn = document.getElementById('btn-lang-toggle');
+  if (langToggleBtn) {
+    langToggleBtn.setAttribute('aria-label', t('languageLabel'));
+    langToggleBtn.title = t('languageLabel');
+  }
+  const langMenuEl = document.getElementById('lang-menu');
+  if (langMenuEl) {
+    langMenuEl.setAttribute('aria-label', t('languageLabel'));
+  }
+
   const noticeEl = document.getElementById('nia-notice');
   const noticeText = t('niaTranslationNotice');
   if (noticeText) {

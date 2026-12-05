@@ -53,6 +53,8 @@
   "timelineLinkedToMap": "Terhubung ke lokasi / perjalanan di peta",
   "niaTranslationNotice": "Antarmuka Li Niha saat ini memakai teks sementara Bahasa Indonesia (edit i18n/nia.json untuk menerjemahkan).",
   "toggleSidebar": "Menu",
+  "closeSidebar": "Tutup menu",
+  "languageLabel": "Bahasa",
   "mapLegendTitle": "Legenda",
   "legendBuilding": "Bangunan 3D Desa (perbesar peta)",
   "legendRoute": "Rute Perjalanan Sejarah"

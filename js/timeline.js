@@ -8,6 +8,23 @@ function escapeHtml(str) {
     .replaceAll('"', '&quot;');
 }
 
+/**
+ * Resolve a URL that may be either a plain string or a localized object
+ * { en, id, nia }, falling back to nia or any non-empty URL if missing.
+ */
+export function resolveLocalizedUrl(urlOrMap, lang) {
+  if (!urlOrMap) return '';
+  if (typeof urlOrMap === 'string') return urlOrMap;
+  return (
+    urlOrMap[lang] ||
+    urlOrMap.nia ||
+    urlOrMap.en ||
+    urlOrMap.id ||
+    Object.values(urlOrMap).find(Boolean) ||
+    ''
+  );
+}
+
 export class HistoryTimeline {
   constructor({ onSelectEvent, onToggle }) {
     this.onSelectEvent = onSelectEvent;
@@ -87,10 +104,12 @@ export class HistoryTimeline {
     const lang = getLang();
 
     if (this.wikiHeaderEl) {
-      this.wikiHeaderEl.href = this.data.source_url;
-      this.wikiHeaderEl.title = pickLang(this.data.source_title, lang);
+      const headerUrl = resolveLocalizedUrl(this.data.source_url, lang);
+      const headerLabel = pickLang(this.data.source_title, lang) || t('timelineSourceShort');
+      if (headerUrl) this.wikiHeaderEl.href = headerUrl;
+      this.wikiHeaderEl.title = headerLabel;
       const labelEl = this.wikiHeaderEl.querySelector('.timeline-wiki-label');
-      if (labelEl) labelEl.textContent = t('timelineSourceShort');
+      if (labelEl) labelEl.textContent = headerLabel;
     }
 
     this.trackEl.innerHTML = this.data.events
@@ -98,6 +117,7 @@ export class HistoryTimeline {
         const isActive = ev.id === this.activeEventId;
         const hasMapLink = Boolean(ev.itinerary_id || ev.place_id);
         const title = pickLang(ev.title, lang);
+        const eventWikiUrl = resolveLocalizedUrl(ev.wiki_url, lang);
 
         return `
           <div class="timeline-node ${isActive ? 'active' : ''}" data-event-id="${escapeHtml(ev.id)}">
@@ -115,10 +135,10 @@ export class HistoryTimeline {
               <span class="timeline-node-title">${escapeHtml(title)}</span>
             </button>
             ${
-              ev.wiki_url
+              eventWikiUrl
                 ? `<a
                     class="timeline-node-wiki"
-                    href="${escapeHtml(ev.wiki_url)}"
+                    href="${escapeHtml(eventWikiUrl)}"
                     target="_blank"
                     rel="noopener noreferrer"
                     title="${escapeHtml(t('timelineOpenWiki'))}"

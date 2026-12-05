@@ -1,9 +1,13 @@
 {
-  "source_url": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha",
+  "source_url": {
+    "en": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha",
+    "id": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha",
+    "nia": "https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha"
+  },
   "source_title": {
-    "en": "Ofanöŵa Ginötö Nono Niha (Nias Wikipedia)",
-    "id": "Ofanöŵa Ginötö Nono Niha (Wikipedia Nias)",
-    "nia": "Ofanöŵa Ginötö Nono Niha"
+    "en": "Nias History Timeline",
+    "id": "Linimasa Sejarah Nias",
+    "nia": "Ofanöŵa Ginötö"
   },
   "events": [
     {

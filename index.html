@@ -25,15 +25,19 @@
     <!-- Top Floating Header Bar -->
     <header class="topbar">
       <div class="topbar-left">
-        <button id="btn-toggle-sidebar" class="icon-btn mobile-only" aria-label="Toggle Menu" title="Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <button id="btn-toggle-sidebar" class="icon-btn mobile-only" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="sidebar" title="Menu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
         <div class="brand">
-          <div class="brand-emblem" aria-hidden="true">TN</div>
+          <div class="brand-emblem" aria-hidden="true">NH</div>
           <div class="brand-text">
             <h1 id="app-title">Nias Heritage Map</h1>
             <p id="app-subtitle">Tanö Niha · Historical Cartography &amp; Primary Sources</p>
@@ -58,7 +62,7 @@
         <div id="search-results" class="search-results hidden" role="listbox"></div>
       </div>
 
-      <!-- Controls: Timeline, 3D Terrain, Reset View, Language Switcher -->
+      <!-- Controls: Timeline, 3D Terrain, Reset View -->
       <div class="topbar-right">
         <button id="btn-timeline" class="pill-btn active" aria-expanded="true" aria-controls="timeline-bar" title="Toggle History Timeline">
           <span class="timeline-icon" aria-hidden="true">◷</span>
@@ -71,10 +75,49 @@
         <button id="btn-reset-view" class="pill-btn" title="Reset Map View">
           <span id="label-reset">Reset View</span>
         </button>
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="id">ID</button>
-          <button class="lang-btn" data-lang="nia">NIA</button>
+      </div>
+
+      <!-- Language Selector Dropdown (Translate Icon) -->
+      <div class="lang-dropdown" id="lang-dropdown">
+        <button
+          id="btn-lang-toggle"
+          class="lang-toggle-btn"
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="lang-menu"
+          aria-label="Language"
+          title="Language"
+        >
+          <svg class="lang-translate-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 8 6 6"></path>
+            <path d="m4 14 6-6 2-3"></path>
+            <path d="M2 5h12"></path>
+            <path d="M7 2h1"></path>
+            <path d="m22 22-5-10-5 10"></path>
+            <path d="M14 18h6"></path>
+          </svg>
+          <span id="lang-current-code" class="lang-current-code">EN</span>
+          <svg class="lang-caret-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="lang-menu" class="lang-menu hidden" role="menu" aria-label="Language">
+          <button class="lang-btn active" type="button" role="menuitemradio" aria-checked="true" data-lang="en">
+            <span class="lang-option-code">EN</span>
+            <span class="lang-option-name">English</span>
+            <span class="lang-option-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="lang-btn" type="button" role="menuitemradio" aria-checked="false" data-lang="id">
+            <span class="lang-option-code">ID</span>
+            <span class="lang-option-name">Bahasa Indonesia</span>
+            <span class="lang-option-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="lang-btn" type="button" role="menuitemradio" aria-checked="false" data-lang="nia">
+            <span class="lang-option-code">NIA</span>
+            <span class="lang-option-name">Li Niha</span>
+            <span class="lang-option-check" aria-hidden="true">✓</span>
+          </button>
         </div>
       </div>
     </header>
@@ -88,9 +131,9 @@
           href="https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha"
           target="_blank"
           rel="noopener noreferrer"
-          title="Ofanöŵa Ginötö Nono Niha (Nias Wikipedia)"
+          title="Nias History Timeline"
         >
-          <span class="timeline-wiki-label">Ofanöŵa Ginötö</span>
+          <span class="timeline-wiki-label">Nias History Timeline</span>
           <span aria-hidden="true">↗</span>
         </a>
         <button id="btn-timeline-prev" class="timeline-scroll-btn" type="button" aria-label="Scroll timeline earlier">‹</button>
@@ -104,8 +147,22 @@
       </div>
     </section>
 
+    <!-- Mobile Backdrop for Left Sidebar Drawer -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
     <!-- Left Exploration Sidebar (History Layers & Itineraries) -->
     <aside id="sidebar" class="sidebar">
+      <div class="sidebar-drawer-header mobile-only">
+        <span class="sidebar-drawer-title" id="sidebar-drawer-title">Menu</span>
+        <button id="btn-close-sidebar" class="sidebar-close-btn" type="button" aria-label="Close menu">
+          <span id="label-close-sidebar">Close</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
       <div id="nia-notice" class="nia-notice hidden"></div>
 
       <nav class="sidebar-tabs" role="tablist">

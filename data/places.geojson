@@ -29,8 +29,23 @@
           "id": "Perhatikan perbedaan geografisnya: ini adalah Lahusa di Kecamatan Sirombu (Nias Barat), bukan Kecamatan Lahusa di Nias bagian tenggara. Laporan misionaris dari Lahusa juga kerap memandang desa pedalaman melalui kacamata Eropa; membandingkannya dengan sejarah marga setempat dan teks primer Li Niha membantu memulihkan konteks politik para kepala adat.",
           "nia": "Perhatikan perbedaan geografisnya: ini adalah Lahusa di Kecamatan Sirombu (Nias Barat), bukan Kecamatan Lahusa di Nias bagian tenggara. Laporan misionaris dari Lahusa juga kerap memandang desa pedalaman melalui kacamata Eropa; membandingkannya dengan sejarah marga setempat dan teks primer Li Niha membantu memulihkan konteks politik para kepala adat."
         },
-        "media": [],
+        "media": [
+          {
+            "commons_file": "File:Ewald Krumm's Mission House in Lahusa, West Nias.png",
+            "caption": {
+              "en": "Ewald Krumm's mission house in Lahusa (Sirombu, West Nias), c. 1900",
+              "id": "Rumah misi Ewald Krumm di Lahusa (Sirombu, Nias Barat), sekitar 1900",
+              "nia": "Omo misi Ewald Krumm ba Lahusa (Sirombu, Nias Barat), ambö töra 1900"
+            }
+          }
+        ],
         "sources": [
+          {
+            "type": "commons",
+            "label": "Ewald Krumm's Mission House in Lahusa — Wikimedia Commons",
+            "commons_file": "File:Ewald Krumm's Mission House in Lahusa, West Nias.png",
+            "url": "https://commons.wikimedia.org/wiki/File:Ewald_Krumm%27s_Mission_House_in_Lahusa,_West_Nias.png"
+          },
           {
             "type": "wikipedia",
             "label": "Lahusa, Sirombu — Wikipedia Li Niha",

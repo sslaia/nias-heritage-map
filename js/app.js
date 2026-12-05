@@ -1,7 +1,7 @@
 import { loadTranslations, setLang, getLang, t } from './i18n.js';
 import { HeritageMap } from './map.js';
 import { searchHeritage } from './search.js';
-import { HistoryTimeline } from './timeline.js';
+import { HistoryTimeline, resolveLocalizedUrl } from './timeline.js';
 import {
   applyStaticTranslations,
   renderLayersPanel,
@@ -29,6 +29,32 @@ const state = {
 let heritageMap;
 let historyTimeline;
 let activateSidebarTab;
+let setSidebarOpen;
+
+function syncLayoutOffsets() {
+  const appEl = document.getElementById('app');
+  const topbar = document.querySelector('.topbar');
+  if (!appEl || !topbar) return;
+
+  const topbarBottom = Math.ceil(topbar.offsetTop + topbar.offsetHeight);
+  appEl.style.setProperty('--topbar-bottom', `${topbarBottom}px`);
+}
+
+function initLayoutOffsetSync() {
+  syncLayoutOffsets();
+
+  const topbar = document.querySelector('.topbar');
+
+  if (typeof ResizeObserver !== 'undefined' && topbar) {
+    const ro = new ResizeObserver(() => syncLayoutOffsets());
+    ro.observe(topbar);
+  }
+
+  window.addEventListener('resize', syncLayoutOffsets);
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(syncLayoutOffsets);
+  }
+}
 
 async function init() {
   await loadTranslations();
@@ -69,6 +95,7 @@ async function init() {
 
   bindUiEvents();
   bindLightboxEvents();
+  initLayoutOffsetSync();
   historyTimeline.setData(state.timeline);
   refreshAllUI();
 
@@ -93,19 +120,45 @@ function handleTimelineEventSelect(ev) {
     }
   }
 
-  if (ev.wiki_url) {
-    window.open(ev.wiki_url, '_blank', 'noopener,noreferrer');
+  const wikiUrl = resolveLocalizedUrl(ev.wiki_url, getLang());
+  if (wikiUrl) {
+    window.open(wikiUrl, '_blank', 'noopener,noreferrer');
   }
 }
 
 function bindUiEvents() {
-  // Language switcher (EN / ID / NIA)
+  // Language switcher dropdown (EN / ID / NIA)
+  const langDropdown = document.getElementById('lang-dropdown');
+  const langToggleBtn = document.getElementById('btn-lang-toggle');
+  const langMenu = document.getElementById('lang-menu');
+  const langCurrentCode = document.getElementById('lang-current-code');
+
+  const setLangMenuOpen = (open) => {
+    if (!langMenu || !langToggleBtn) return;
+    langMenu.classList.toggle('hidden', !open);
+    langToggleBtn.setAttribute('aria-expanded', String(open));
+    langToggleBtn.classList.toggle('open', open);
+  };
+
+  langToggleBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = !langMenu.classList.contains('hidden');
+    setLangMenuOpen(!isOpen);
+  });
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      setLang(btn.dataset.lang);
-      document.querySelectorAll('.lang-btn').forEach((b) =>
-        b.classList.toggle('active', b === btn)
-      );
+      const lang = btn.dataset.lang;
+      setLang(lang);
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle('active', isSelected);
+        b.setAttribute('aria-checked', String(isSelected));
+      });
+      if (langCurrentCode) {
+        langCurrentCode.textContent = lang.toUpperCase();
+      }
+      setLangMenuOpen(false);
       refreshAllUI();
     });
   });
@@ -152,10 +205,30 @@ function bindUiEvents() {
     renderPlaceDetail({ feature: null, buildings: state.buildings });
   });
 
-  // Mobile sidebar toggle
+  // Mobile sidebar drawer toggle, close button, and backdrop
   const sidebar = document.getElementById('sidebar');
-  document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
-    sidebar.classList.toggle('open');
+  const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+  const btnToggleSidebar = document.getElementById('btn-toggle-sidebar');
+  const btnCloseSidebar = document.getElementById('btn-close-sidebar');
+
+  setSidebarOpen = (open) => {
+    const isOpen = Boolean(open);
+    sidebar?.classList.toggle('open', isOpen);
+    sidebarBackdrop?.classList.toggle('visible', isOpen);
+    btnToggleSidebar?.classList.toggle('open', isOpen);
+    btnToggleSidebar?.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  btnToggleSidebar?.addEventListener('click', () => {
+    setSidebarOpen(!sidebar?.classList.contains('open'));
+  });
+
+  btnCloseSidebar?.addEventListener('click', () => {
+    setSidebarOpen(false);
+  });
+
+  sidebarBackdrop?.addEventListener('click', () => {
+    setSidebarOpen(false);
   });
 
   // Diacritic-tolerant Search
@@ -223,6 +296,18 @@ function bindUiEvents() {
     if (!e.target.closest('.search-wrap')) {
       searchResults.classList.add('hidden');
     }
+    if (langDropdown && !e.target.closest('#lang-dropdown')) {
+      setLangMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setLangMenuOpen(false);
+      if (sidebar?.classList.contains('open')) {
+        setSidebarOpen(false);
+      }
+    }
   });
 }
 
@@ -241,10 +326,13 @@ function ensurePlaceLayersVisible(feature) {
   }
 }
 
-function selectPlace(feature, { fly = true, syncTimeline = true } = {}) {
+function selectPlace(feature, { fly = true, syncTimeline = true, closeMobileSidebar = true } = {}) {
   state.selectedPlace = feature;
   heritageMap.setSelectedPlace(feature.properties.id);
   if (fly) heritageMap.flyToPlace(feature);
+  if (closeMobileSidebar && window.innerWidth <= 900) {
+    setSidebarOpen?.(false);
+  }
 
   if (syncTimeline && historyTimeline) {
     const p = feature.properties;
@@ -310,7 +398,7 @@ function goToItineraryStop(stepIdx) {
 
   const placeFeature = state.places.features.find((f) => f.properties.id === stop.place_id);
   if (placeFeature) {
-    selectPlace(placeFeature, { fly: false, syncTimeline: false });
+    selectPlace(placeFeature, { fly: false, syncTimeline: false, closeMobileSidebar: false });
   }
 }
 
@@ -359,6 +447,7 @@ function refreshAllUI() {
       onZoomBuilding: (bldg) => heritageMap.flyToBuilding(bldg),
     });
   }
+  syncLayoutOffsets();
 }
 
 init();
