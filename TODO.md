@@ -8,6 +8,7 @@
 
 ### MOBILE SCREEN
 
+- Add a history layer for persons/tokoh
 - Fix the timeline is hiding behind the header (see the screenshot at temp/hidden-timeline.png)
 - Fix the side menu drawer, that is covered at the top (see the screenshot at temp/hidden-top-drawer.png)
 - Provide a clue/button for closing the drawer

@@ -1,0 +1,70 @@
+# ==============================================================================
+# TEMPLATE 02 — VILLAGE / HERITAGE PLACE  (goes into: data/places.geojson)
+# ==============================================================================
+# HOW TO USE:
+#   1. Copy this file into content/submissions/ (for example: hiliamaetaniha.txt).
+#   2. Fill in the fields below. Lines starting with "#" are ignored.
+#   3. COORDINATES: Just right-click on Google Maps and paste the two numbers!
+#      Example: 0.6258, 97.7685
+#      The script automatically converts them to GeoJSON [longitude, latitude].
+#   4. Use proper Li Niha spelling (ö, ŵ, Ŵ, ') in Name (Li Niha).
+#   5. You can include multiple [PLACE] sections in one file.
+# ==============================================================================
+
+[PLACE]
+# Optional — lowercase slug (auto-generated from Name if left blank)
+ID: hiliamaetaniha
+
+# Required — authentic Li Niha spelling
+Name (Li Niha): Hiliamaetaniha
+
+# Optional — syllable or IPA pronunciation guide
+Pronunciation: hi-li-a-ma-e-ta-ni-ha
+
+# Optional — official Indonesian & colonial spellings, separated by semicolons (;)
+Alternative Names: Hiliamaetaniha (Official ID); Hili Amaetaniha
+
+# Optional — village, town, historical_site, harbor, or monument
+Type: village
+
+# Optional — exact | historical_site | approximate
+Precision: exact
+
+# Required — paste directly from Google Maps (lat, lng) or GeoJSON (lng, lat)
+Coordinates: 0.6258, 97.7685
+
+# Required — comma-separated Layer IDs from data/layers.json
+# Current layers: ancestral-megaliths, slave-trade-fortified, missionary-colonial, oral-tradition-hoho
+Layers: ancestral-megaliths, oral-tradition-hoho
+
+# Optional — links this place to the top History Timeline
+Year:
+Timeline ID:
+
+# Optional — exact article title (or full URL) on nia.wikipedia.org for live summary preview
+Nias Wikipedia Title: Hiliamaetaniha
+
+# Required (at least one language) — can span multiple lines
+Summary (EN): Historic hilltop banua in South Nias known for its stone-paved courtyard and traditional houses.
+Summary (ID): Banua bersejarah di puncak bukit Nias Selatan yang dikenal dengan halaman batu dan rumah adatnya.
+Summary (NIA):
+
+# Optional — shown in the "Amending the Literature" box
+Critical Note (EN): Note any common misspelling, mispronunciation, or colonial misinterpretation found in literature, and direct readers to Nias primary texts below.
+Critical Note (ID): Jelaskan kesalahan ejaan, pelafalan, atau salah tafsir dalam literatur kolonial, dan arahkan pembaca ke sumber primer Nias di bawah.
+Critical Note (NIA):
+
+# Optional — Wikimedia Commons photos (paste "File:..." or full Commons File URL)
+Photos:
+# - File:Example_Photo_Name.jpg
+#   Caption (EN): Short English photo caption
+#   Caption (ID): Keterangan foto dalam bahasa Indonesia
+#   Caption (NIA): Keterangan foto dalam Li Niha
+
+# Optional — one per line:  type | Label | URL
+# Supported types: wikipedia, commons, hoho, wikibooks, arsip
+Sources:
+- wikipedia | Hiliamaetaniha — Wikipedia Li Niha | https://nia.wikipedia.org/wiki/Hiliamaetaniha
+- hoho | Original Hoho Text — Wikipedia Li Niha | https://nia.wikipedia.org/wiki/Hoho
+- wikibooks | Raw Primary Text — Wikibuku Li Niha | https://nia.wikibooks.org/
+- arsip | Arsip Ono Niha — Related Monograph / Article | https://arsip.ononiha.org/

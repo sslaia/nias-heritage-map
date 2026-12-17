@@ -5,9 +5,10 @@ import { HistoryTimeline, resolveLocalizedUrl } from './timeline.js';
 import {
   applyStaticTranslations,
   renderLayersPanel,
-  renderJourneysCatalog,
+  renderPersonagesPanel,
   renderJourneyPlayer,
   renderPlaceDetail,
+  renderPersonageDetail,
   bindLightboxEvents,
 } from './ui.js';
 
@@ -21,7 +22,11 @@ const state = {
   loadedItineraries: new Map(),
   activeItinerary: null,
   activeStopIndex: 0,
+  personageCategories: [],
+  personages: [],
+  activePersonageCategory: 'all',
   selectedPlace: null,
+  selectedPersonage: null,
   terrainEnabled: true,
   timeline: null,
 };
@@ -59,12 +64,13 @@ function initLayoutOffsetSync() {
 async function init() {
   await loadTranslations();
 
-  const [layersData, placesData, buildingsData, itinIndexData, timelineData] = await Promise.all([
+  const [layersData, placesData, buildingsData, itinIndexData, timelineData, personagesData] = await Promise.all([
     fetch('./data/layers.json').then((r) => r.json()),
     fetch('./data/places.geojson').then((r) => r.json()),
     fetch('./data/buildings.geojson').then((r) => r.json()),
     fetch('./data/itineraries/index.json').then((r) => r.json()),
     fetch('./data/timeline.json').then((r) => r.json()),
+    fetch('./data/personages.json').then((r) => r.json()),
   ]);
 
   state.layers = layersData.layers;
@@ -78,6 +84,8 @@ async function init() {
   state.buildings = buildingsData;
   state.itinerariesIndex = itinIndexData.itineraries;
   state.timeline = timelineData;
+  state.personageCategories = personagesData.categories || [];
+  state.personages = personagesData.personages || [];
 
   heritageMap = new HeritageMap('map', {
     onSelectPlace: (feature) => selectPlace(feature, { fly: true }),
@@ -106,7 +114,7 @@ async function init() {
 
 function handleTimelineEventSelect(ev) {
   if (ev.itinerary_id) {
-    activateSidebarTab?.('journeys');
+    activateSidebarTab?.('layers');
     startItinerary(ev.itinerary_id);
     return;
   }
@@ -163,24 +171,24 @@ function bindUiEvents() {
     });
   });
 
-  // Tabs: History Layers vs. Itineraries
+  // Tabs: History Layers vs. Personage
   const tabLayers = document.getElementById('tab-layers');
-  const tabJourneys = document.getElementById('tab-journeys');
+  const tabPersonages = document.getElementById('tab-personages');
   const panelLayers = document.getElementById('panel-layers');
-  const panelJourneys = document.getElementById('panel-journeys');
+  const panelPersonages = document.getElementById('panel-personages');
 
   activateSidebarTab = (tabName) => {
     const isLayers = tabName === 'layers';
     tabLayers.classList.toggle('active', isLayers);
     tabLayers.setAttribute('aria-selected', String(isLayers));
-    tabJourneys.classList.toggle('active', !isLayers);
-    tabJourneys.setAttribute('aria-selected', String(!isLayers));
+    tabPersonages.classList.toggle('active', !isLayers);
+    tabPersonages.setAttribute('aria-selected', String(!isLayers));
     panelLayers.classList.toggle('hidden', !isLayers);
-    panelJourneys.classList.toggle('hidden', isLayers);
+    panelPersonages.classList.toggle('hidden', isLayers);
   };
 
   tabLayers.addEventListener('click', () => activateSidebarTab('layers'));
-  tabJourneys.addEventListener('click', () => activateSidebarTab('journeys'));
+  tabPersonages.addEventListener('click', () => activateSidebarTab('personages'));
 
   // 3D Terrain toggle
   const btnTerrain = document.getElementById('btn-terrain');
@@ -201,7 +209,9 @@ function bindUiEvents() {
   // Close Right Detail Drawer
   document.getElementById('btn-close-detail').addEventListener('click', () => {
     state.selectedPlace = null;
+    state.selectedPersonage = null;
     heritageMap.setSelectedPlace(null);
+    refreshPersonagesUI();
     renderPlaceDetail({ feature: null, buildings: state.buildings });
   });
 
@@ -247,6 +257,7 @@ function bindUiEvents() {
       places: state.places,
       buildings: state.buildings,
       itineraries: state.itinerariesIndex,
+      personages: state.personages,
       lang: getLang(),
     });
 
@@ -284,8 +295,11 @@ function bindUiEvents() {
             selectPlace(parentPlace, { fly: false });
           }
           heritageMap.flyToBuilding(picked.feature);
+        } else if (picked.kind === 'personage') {
+          activateSidebarTab('personages');
+          selectPersonage(picked.personage, { fly: true });
         } else if (picked.kind === 'itinerary') {
-          activateSidebarTab('journeys');
+          activateSidebarTab('layers');
           startItinerary(picked.id);
         }
       });
@@ -328,6 +342,8 @@ function ensurePlaceLayersVisible(feature) {
 
 function selectPlace(feature, { fly = true, syncTimeline = true, closeMobileSidebar = true } = {}) {
   state.selectedPlace = feature;
+  state.selectedPersonage = null;
+  refreshPersonagesUI();
   heritageMap.setSelectedPlace(feature.properties.id);
   if (fly) heritageMap.flyToPlace(feature);
   if (closeMobileSidebar && window.innerWidth <= 900) {
@@ -348,6 +364,47 @@ function selectPlace(feature, { fly = true, syncTimeline = true, closeMobileSide
   });
 }
 
+function selectPersonage(personage, { fly = true, closeMobileSidebar = true } = {}) {
+  state.selectedPersonage = personage;
+  state.selectedPlace = null;
+  heritageMap.setSelectedPlace(null);
+  refreshPersonagesUI();
+
+  if (closeMobileSidebar && window.innerWidth <= 900) {
+    setSidebarOpen?.(false);
+  }
+
+  if (fly && personage.place_ids?.length) {
+    const primaryPlace = state.places?.features.find(
+      (f) => f.properties.id === personage.place_ids[0]
+    );
+    if (primaryPlace) {
+      ensurePlaceLayersVisible(primaryPlace);
+      heritageMap.setSelectedPlace(primaryPlace.properties.id);
+      heritageMap.flyToPlace(primaryPlace);
+    }
+  }
+
+  if (historyTimeline && (personage.timeline_id || personage.year)) {
+    historyTimeline.focusEvent({ id: personage.timeline_id, year: personage.year });
+  }
+
+  renderPersonageDetail({
+    personage,
+    categories: state.personageCategories,
+    places: state.places,
+    itineraries: state.itinerariesIndex,
+    onSelectPlace: (feature) => {
+      ensurePlaceLayersVisible(feature);
+      selectPlace(feature, { fly: true });
+    },
+    onStartItinerary: (itineraryId) => {
+      activateSidebarTab?.('layers');
+      startItinerary(itineraryId);
+    },
+  });
+}
+
 async function startItinerary(itineraryId) {
   let itin = state.loadedItineraries.get(itineraryId);
   if (!itin) {
@@ -357,13 +414,16 @@ async function startItinerary(itineraryId) {
     state.loadedItineraries.set(itineraryId, itin);
   }
 
-  // Ensure layers used by this itinerary are enabled
+  // Ensure the Historical Itineraries layer and layers used by this itinerary are enabled
+  const itinerariesLayer = state.layers.find((l) => l.kind === 'itineraries');
+  if (itinerariesLayer) state.activeLayerIds.add(itinerariesLayer.id);
   for (const lid of itin.layers || []) {
     state.activeLayerIds.add(lid);
   }
   refreshLayersUI();
   heritageMap.renderPlaces(state.places, state.activeLayerIds, state.layerMap);
 
+  activateSidebarTab?.('layers');
   state.activeItinerary = itin;
   state.activeStopIndex = 0;
   heritageMap.showItineraryRoute(itin);
@@ -415,12 +475,35 @@ function refreshLayersUI() {
     layers: state.layers,
     activeLayerIds: state.activeLayerIds,
     places: state.places,
+    itineraries: state.itinerariesIndex,
     onToggleLayer: (layerId, isChecked) => {
       if (isChecked) state.activeLayerIds.add(layerId);
       else state.activeLayerIds.delete(layerId);
+
+      const toggledLayer = state.layerMap.get(layerId);
+      if (toggledLayer?.kind === 'itineraries' && !isChecked && state.activeItinerary) {
+        exitItinerary();
+      }
+
       heritageMap.renderPlaces(state.places, state.activeLayerIds, state.layerMap);
       refreshLayersUI();
     },
+    onStartItinerary: startItinerary,
+  });
+}
+
+function refreshPersonagesUI() {
+  renderPersonagesPanel({
+    categories: state.personageCategories,
+    personages: state.personages,
+    activeCategory: state.activePersonageCategory,
+    selectedPersonageId: state.selectedPersonage?.id || null,
+    places: state.places,
+    onSelectCategory: (catId) => {
+      state.activePersonageCategory = catId;
+      refreshPersonagesUI();
+    },
+    onSelectPersonage: (person) => selectPersonage(person, { fly: true }),
   });
 }
 
@@ -428,10 +511,7 @@ function refreshAllUI() {
   applyStaticTranslations(state.terrainEnabled);
   historyTimeline?.render();
   refreshLayersUI();
-  renderJourneysCatalog({
-    itineraries: state.itinerariesIndex,
-    onStartItinerary: startItinerary,
-  });
+  refreshPersonagesUI();
   if (state.activeItinerary) {
     renderJourneyPlayer({
       itinerary: state.activeItinerary,
@@ -440,7 +520,22 @@ function refreshAllUI() {
       onExit: exitItinerary,
     });
   }
-  if (state.selectedPlace) {
+  if (state.selectedPersonage) {
+    renderPersonageDetail({
+      personage: state.selectedPersonage,
+      categories: state.personageCategories,
+      places: state.places,
+      itineraries: state.itinerariesIndex,
+      onSelectPlace: (feature) => {
+        ensurePlaceLayersVisible(feature);
+        selectPlace(feature, { fly: true });
+      },
+      onStartItinerary: (itineraryId) => {
+        activateSidebarTab?.('layers');
+        startItinerary(itineraryId);
+      },
+    });
+  } else if (state.selectedPlace) {
     renderPlaceDetail({
       feature: state.selectedPlace,
       buildings: state.buildings,

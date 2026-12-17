@@ -654,6 +654,242 @@ html, body {
   gap: 6px;
 }
 
+/* Embedded Itineraries inside the Historical Itineraries Layer Card */
+.layer-card-itineraries {
+  border-left: 3px solid var(--accent-ochre);
+}
+
+.layer-itineraries-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.layer-itinerary-item {
+  background: var(--bg-parchment);
+  border: 1px solid var(--border-warm);
+  border-left: 3px solid var(--accent-ochre);
+  border-radius: 8px;
+  padding: 10px 11px;
+}
+
+.layer-itinerary-title {
+  margin: 0 0 3px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.layer-itinerary-subtitle {
+  margin: 0 0 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.compact-btn {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+/* ==================== Personage (Tokoh) Tab ==================== */
+.personage-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.category-pill:hover {
+  border-color: var(--accent-ochre);
+  color: var(--ink-primary);
+}
+
+.category-pill.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #FAF7F2;
+}
+
+.category-pill-count {
+  font-size: 10.5px;
+  opacity: 0.78;
+}
+
+.personages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-empty {
+  margin: 16px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.personage-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.personage-card:hover {
+  border-color: var(--accent-ochre);
+  box-shadow: var(--shadow-sm);
+}
+
+.personage-card.selected {
+  border-color: var(--accent-crimson);
+  background: #FFFBF7;
+  box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.12);
+}
+
+.personage-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.personage-cat-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.personage-cat-badge.cat-historical-leader { background: #FEE2E2; color: #991B1B; }
+.personage-cat-badge.cat-cultural-figure { background: #CCFBF1; color: #0F766E; }
+.personage-cat-badge.cat-scientist { background: #EDE9FE; color: #5B21B6; }
+.personage-cat-badge.cat-missionary { background: #DBEAFE; color: #1E40AF; }
+.personage-cat-badge.cat-notable { background: #FEF3C7; color: #92400E; }
+
+.personage-lifespan {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.personage-name {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.personage-role {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-ochre);
+}
+
+.personage-bio-preview {
+  margin: 0 0 9px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.personage-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-warm);
+}
+
+.personage-places-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.personage-mini-chip {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.personage-open-link {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-crimson);
+  white-space: nowrap;
+}
+
+.related-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.related-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-parchment);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.related-link-btn:hover {
+  border-color: var(--accent-ochre);
+  background: #FFFFFF;
+}
+
+.related-link-btn.itinerary-link {
+  border-left: 3px solid var(--accent-ochre);
+}
+
 /* ==================== Itinerary Cards & Player ==================== */
 .journeys-list {
   display: flex;

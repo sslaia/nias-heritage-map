@@ -1,0 +1,105 @@
+# Exported from Nias Heritage Map JSON data files.
+# You can edit this plain text file and re-import it with:
+#   python3 scripts/convert_content.py import <this-file.txt>
+
+[ITINERARY]
+ID: 1900-ewald-krumm
+Year: 1900
+Timeline ID: 1900-krumm
+Color: #B45309
+Layers: missionary-colonial, slave-trade-fortified
+Title (EN): 1900: Ewald Krumm's Journey to Lölöwa'u
+Title (ID): 1900: Perjalanan Ewald Krumm ke Lölöwa'u
+Title (NIA): 1900: Perjalanan Ewald Krumm ke Lölöwa'u
+Subtitle (EN): Lahusa (Sirombu) → Sisarahili → Lölöwa'u
+Subtitle (ID): Lahusa (Sirombu) → Sisarahili → Lölöwa'u
+Subtitle (NIA): Lahusa (Sirombu) → Sisarahili → Lölöwa'u
+Summary (EN): In 1900, Rhenish missionary Ewald Krumm trekked from his mission station in Lahusa (Sirombu District, West Nias) across the inland hills to Lölöwa'u — stopping atop the hill at Sisarahili to visit Siŵahumola and his captivity tower, before receiving Chief Fadoli, his 30 wives, and 125 people into Christianity.
+Summary (ID): Pada tahun 1900, misionaris RMG Ewald Krumm menempuh perjalanan dari rumah misinya di Lahusa (Kecamatan Sirombu, Nias Barat) melintasi perbukitan menuju Lölöwa'u — singgah di puncak bukit Sisarahili untuk mengunjungi Siŵahumola dan menara tawanannya, sebelum menerima Kepala Adat Fadoli, 30 istrinya, dan 125 orang masuk Kristen.
+Summary (NIA): Pada tahun 1900, misionaris RMG Ewald Krumm menempuh perjalanan dari rumah misinya di Lahusa (Kecamatan Sirombu, Nias Barat) melintasi perbukitan menuju Lölöwa'u — singgah di puncak bukit Sisarahili untuk mengunjungi Siŵahumola dan menara tawanannya, sebelum menerima Kepala Adat Fadoli, 30 istrinya, dan 125 orang masuk Kristen.
+Route Note (EN): Route path is an illustrative historical footpath from Lahusa (Sirombu) through Sisarahili to Lölöwa'u; refine intermediate waypoints as archival descriptions are georeferenced.
+Route Note (ID): Jalur perjalanan bersifat ilustratif mengikuti jalan setapak dari Lahusa (Sirombu) melalui Sisarahili menuju Lölöwa'u; titik antara dapat disempurnakan sesuai catatan arsip.
+Route Note (NIA): Jalur perjalanan bersifat ilustratif mengikuti jalan setapak dari Lahusa (Sirombu) melalui Sisarahili menuju Lölöwa'u; titik antara dapat disempurnakan sesuai catatan arsip.
+Route:
+- 0.918591, 97.514732
+- 0.9142, 97.5275
+- 0.9078, 97.5418
+- 0.9031, 97.5552
+- 0.8996878, 97.5675633
+- 0.9019, 97.5758
+- 0.9037847, 97.5835142
+
+[STOP]
+Step: 1
+Short Label: Lahusa
+Place ID: lahusa
+Building ID: bldg-lahusa-mission
+Timeline ID: 1900-krumm
+Coordinates: 0.918591, 97.514732
+Camera: zoom=14.2, pitch=48, bearing=-25
+Date Label: 1900 · Departure
+Title (EN): Departure from Lahusa (Sirombu)
+Title (ID): Berangkat dari Lahusa (Sirombu)
+Title (NIA): Berangkat dari Lahusa (Sirombu)
+Narrative (EN): Based at the Rhenish Missionary Society (RMG) mission house in Lahusa (Sirombu District, West Nias), Ewald Krumm set out eastward across the hilly interior toward Lölöwa'u — an area still largely outside Dutch administrative control and traversed only via steep inter-village footpaths.
+Narrative (ID): Bertugas di rumah misi Rheinische Missionsgesellschaft (RMG) di Lahusa (Kecamatan Sirombu, Nias Barat), Ewald Krumm memulai perjalanan ke arah timur melintasi pedalaman berbukit menuju Lölöwa'u — wilayah yang saat itu sebagian besar masih di luar kendali administratif Belanda dan hanya dihubungkan oleh jalan setapak terjal antar-banua.
+Narrative (NIA): Bertugas di rumah misi Rheinische Missionsgesellschaft (RMG) di Lahusa (Kecamatan Sirombu, Nias Barat), Ewald Krumm memulai perjalanan ke arah timur melintasi pedalaman berbukit menuju Lölöwa'u — wilayah yang saat itu sebagian besar masih di luar kendali administratif Belanda dan hanya dihubungkan oleh jalan setapak terjal antar-banua.
+Critical Reading (EN): Missionary itineraries relied heavily on local Nias guides, translators, and diplomatic permissions between banua — voices often minimized in published German mission periodicals.
+Critical Reading (ID): Perjalanan misionaris sangat bergantung pada pemandu, penerjemah, dan izin diplomasi antar-banua dari masyarakat Nias sendiri — peran yang kerap kurang disorot dalam buletin misi berbahasa Jerman.
+Critical Reading (NIA): Perjalanan misionaris sangat bergantung pada pemandu, penerjemah, dan izin diplomasi antar-banua dari masyarakat Nias sendiri — peran yang kerap kurang disorot dalam buletin misi berbahasa Jerman.
+Photos:
+- File:Ewald Krumm's Mission House in Lahusa, West Nias.png
+  Caption (EN): Ewald Krumm's mission house in Lahusa (Sirombu, West Nias), c. 1900
+  Caption (ID): Rumah misi Ewald Krumm di Lahusa (Sirombu, Nias Barat), sekitar 1900
+  Caption (NIA): Omo misi Ewald Krumm ba Lahusa (Sirombu, Nias Barat), ambö töra 1900
+Sources:
+- commons | Ewald Krumm's Mission House in Lahusa — Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Ewald_Krumm%27s_Mission_House_in_Lahusa,_West_Nias.png
+- wikipedia | Lahusa, Sirombu — Wikipedia Li Niha | https://nia.wikipedia.org/wiki/Lahusa,_Sirombu
+- arsip | Arsip Ono Niha — RMG Reports (1900) | https://arsip.ononiha.org/
+
+[STOP]
+Step: 2
+Short Label: Sisarahili
+Place ID: sisarahili
+Building ID: bldg-siwahumola-tower
+Timeline ID: 1900-krumm
+Coordinates: 0.8996878, 97.5675633
+Camera: zoom=16.2, pitch=62, bearing=25
+Date Label: 1900 · Hilltop Stop
+Title (EN): Sisarahili: Siŵahumola's Hilltop House & Captivity Tower
+Title (ID): Sisarahili: Rumah Bukit & Menara Tawanan Siŵahumola
+Title (NIA): Sisarahili: Rumah Bukit & Menara Tawanan Siŵahumola
+Narrative (EN): On his way to Lölöwa'u, Krumm climbed to Sisarahili to visit Siŵahumola in his house perched atop a hill. Beside the residence stood a high captivity tower where Siŵahumola confined people he had captured before selling them as slaves to Acehnese traders.
+Narrative (ID): Dalam perjalanan menuju Lölöwa'u, Krumm singgah ke Sisarahili untuk mengunjungi Siŵahumola di rumahnya di atas puncak bukit. Di kompleks itu terdapat menara tinggi tempat Siŵahumola menahan orang-orang yang ditawannya sebelum dijual sebagai budak kepada pedagang Aceh.
+Narrative (NIA): Dalam perjalanan menuju Lölöwa'u, Krumm singgah ke Sisarahili untuk mengunjungi Siŵahumola di rumahnya di atas puncak bukit. Di kompleks itu terdapat menara tinggi tempat Siŵahumola menahan orang-orang yang ditawannya sebelum dijual sebagai budak kepada pedagang Aceh.
+Critical Reading (EN): Notice the 3D terrain here: hilltop fortification was a direct architectural response to chronic raiding and the external demand for enslaved Nias people from Acehnese and colonial coastal markets. Preserving the exact Li Niha name Siŵahumola (with ŵ) keeps local memory intact.
+Critical Reading (ID): Perhatikan kontur 3D di sini: benteng di puncak bukit merupakan respons arsitektural langsung terhadap serbuan dan permintaan budak Nias dari pasar pesisir Aceh maupun kolonial. Menjaga ejaan asli Siŵahumola (dengan ŵ) menjaga keutuhan memori sejarah setempat.
+Critical Reading (NIA): Perhatikan kontur 3D di sini: benteng di puncak bukit merupakan respons arsitektural langsung terhadap serbuan dan permintaan budak Nias dari pasar pesisir Aceh maupun kolonial. Menjaga ejaan asli Siŵahumola (dengan ŵ) menjaga keutuhan memori sejarah setempat.
+Sources:
+- wikipedia | Sisarahili — Wikipedia Li Niha | https://nia.wikipedia.org/wiki/Sisarahili
+- arsip | Arsip Ono Niha — Slavery & Hilltop Banua Sources | https://arsip.ononiha.org/
+- wikibooks | Raw Source Texts — Wikibuku Li Niha | https://nia.wikibooks.org/
+
+[STOP]
+Step: 3
+Short Label: Lölöwa'u
+Place ID: lolowau
+Building ID: bldg-fadoli-compound
+Timeline ID: 1900-krumm
+Coordinates: 0.9037847, 97.5835142
+Camera: zoom=15.8, pitch=55, bearing=-15
+Date Label: 1900 · Lölöwa'u
+Title (EN): Lölöwa'u: Chief Fadoli, His 30 Wives & 125 New Christians
+Title (ID): Lölöwa'u: Kepala Adat Fadoli, 30 Istrinya & 125 Orang Masuk Kristen
+Title (NIA): Lölöwa'u: Kepala Adat Fadoli, 30 Istrinya & 125 Orang Masuk Kristen
+Narrative (EN): Arriving in Lölöwa'u, Ewald Krumm received 125 people into Christianity in a single momentous event — including the prominent chief Fadoli together with his 30 wives. The event reshaped religious and social life across the region.
+Narrative (ID): Setibanya di Lölöwa'u, Ewald Krumm menerima 125 orang ke dalam agama Kristen dalam satu peristiwa besar — termasuk kepala adat terkemuka Fadoli bersama 30 istrinya. Peristiwa ini mengubah lanskap keagamaan dan sosial di wilayah tersebut.
+Narrative (NIA): Setibanya di Lölöwa'u, Ewald Krumm menerima 125 orang ke dalam agama Kristen dalam satu peristiwa besar — termasuk kepala adat terkemuka Fadoli bersama 30 istrinya. Peristiwa ini mengubah lanskap keagamaan dan sosial di wilayah tersebut.
+Critical Reading (EN): Secondary literature often focuses on the dramatic number of Fadoli's wives without examining Nias customary leadership (salawa), kinship alliances, or how women in Fadoli's household experienced the transition. Compare missionary reports in Arsip Ono Niha with original hoho & Li Niha texts.
+Critical Reading (ID): Literatur sekunder sering hanya menyoroti jumlah 30 istri Fadoli secara dramatis tanpa mengkaji kepemimpinan adat Nias (salawa), aliansi kekerabatan, atau pengalaman para perempuan dalam rumah tangga Fadoli. Bandingkan laporan misi di Arsip Ono Niha dengan teks hoho dan sumber asli Li Niha.
+Critical Reading (NIA): Literatur sekunder sering hanya menyoroti jumlah 30 istri Fadoli secara dramatis tanpa mengkaji kepemimpinan adat Nias (salawa), aliansi kekerabatan, atau pengalaman para perempuan dalam rumah tangga Fadoli. Bandingkan laporan misi di Arsip Ono Niha dengan teks hoho dan sumber asli Li Niha.
+Sources:
+- wikipedia | Kecamatan Lölöwa'u — Wikipedia Li Niha | https://nia.wikipedia.org/wiki/Kecamatan_L%C3%B6l%C3%B6wa%27u
+- hoho | Hoho — Oral Tradition on Wikipedia Li Niha | https://nia.wikipedia.org/wiki/Hoho
+- arsip | Arsip Ono Niha — Krumm & Lölöwa'u Archive | https://arsip.ononiha.org/
+- wikibooks | Primary Nias Sources — Wikibuku Li Niha | https://nia.wikibooks.org/

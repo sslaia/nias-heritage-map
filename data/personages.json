@@ -1,0 +1,354 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "label": {
+        "en": "All",
+        "id": "Semua",
+        "nia": "Semua"
+      }
+    },
+    {
+      "id": "historical-leader",
+      "label": {
+        "en": "Historical Leaders",
+        "id": "Pemimpin Sejarah",
+        "nia": "Pemimpin Sejarah"
+      }
+    },
+    {
+      "id": "cultural-figure",
+      "label": {
+        "en": "Cultural Figures",
+        "id": "Tokoh Budaya",
+        "nia": "Tokoh Budaya"
+      }
+    },
+    {
+      "id": "scientist",
+      "label": {
+        "en": "Scientists & Scholars",
+        "id": "Ilmuwan & Peneliti",
+        "nia": "Ilmuwan & Peneliti"
+      }
+    },
+    {
+      "id": "missionary",
+      "label": {
+        "en": "Missionaries",
+        "id": "Misionaris",
+        "nia": "Misionaris"
+      }
+    },
+    {
+      "id": "notable",
+      "label": {
+        "en": "Notable Figures",
+        "id": "Tokoh Terkenal",
+        "nia": "Tokoh Terkenal"
+      }
+    }
+  ],
+  "personages": [
+    {
+      "id": "fadoli",
+      "name": "Fadoli",
+      "alt_names": ["Salawa Fadoli", "Chief Fadoli (RMG)"],
+      "lifespan": "fl. 1900",
+      "category": "historical-leader",
+      "role": {
+        "en": "Traditional Chief (Salawa) of Lölöwa'u",
+        "id": "Kepala Adat (Salawa) Lölöwa'u",
+        "nia": "Kepala Adat (Salawa) Lölöwa'u"
+      },
+      "bio": {
+        "en": "Prominent inland chief (salawa) of Lölöwa'u in South Nias who, together with his 30 wives and 125 people, was received into Christianity during Ewald Krumm's 1900 journey — marking a pivotal social and religious transition in inland Nias.",
+        "id": "Kepala adat (salawa) terkemuka di Lölöwa'u, Nias Selatan, yang bersama 30 istrinya dan 125 orang diterima masuk Kristen saat perjalanan Ewald Krumm pada tahun 1900 — menandai perubahan sosial dan keagamaan besar di pedalaman Nias.",
+        "nia": "Kepala adat (salawa) terkemuka di Lölöwa'u, Nias Selatan, yang bersama 30 istrinya dan 125 orang diterima masuk Kristen saat perjalanan Ewald Krumm pada tahun 1900 — menandai perubahan sosial dan keagamaan besar di pedalaman Nias."
+      },
+      "critical_note": {
+        "en": "Secondary missionary literature often highlights Chief Fadoli's 30 wives as a sensational detail while omitting how marriage alliances functioned in Nias öri leadership and diplomacy, or how women within Fadoli's household navigated the transition.",
+        "id": "Literatur misi sekunder kerap menyoroti 30 istri Fadoli secara sensasional tanpa menjelaskan peran aliansi perkawinan dalam kepemimpinan dan diplomasi öri Nias, maupun pengalaman para perempuan dalam rumah tangga Fadoli.",
+        "nia": "Literatur misi sekunder kerap menyoroti 30 istri Fadoli secara sensasional tanpa menjelaskan peran aliansi perkawinan dalam kepemimpinan dan diplomasi öri Nias, maupun pengalaman para perempuan dalam rumah tangga Fadoli."
+      },
+      "place_ids": ["lolowau"],
+      "itinerary_ids": ["1900-ewald-krumm"],
+      "year": 1900,
+      "timeline_id": "1900-krumm",
+      "nia_wiki_title": "",
+      "media": [],
+      "sources": [
+        {
+          "type": "wikipedia",
+          "label": "Kecamatan Lölöwa'u — Wikipedia Li Niha",
+          "url": "https://nia.wikipedia.org/wiki/Kecamatan_L%C3%B6l%C3%B6wa%27u"
+        },
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Lölöwa'u & Ewald Krumm (1900)",
+          "url": "https://arsip.ononiha.org/"
+        },
+        {
+          "type": "wikibooks",
+          "label": "Primary Texts on Inland Conversions — Wikibuku Li Niha",
+          "url": "https://nia.wikibooks.org/"
+        }
+      ]
+    },
+    {
+      "id": "siwahumola",
+      "name": "Siŵahumola",
+      "alt_names": ["Siwahumola"],
+      "lifespan": "fl. 1900",
+      "category": "historical-leader",
+      "role": {
+        "en": "Hilltop Ruler at Sisarahili",
+        "id": "Penguasa Bukit di Sisarahili",
+        "nia": "Penguasa Bukit di Sisarahili"
+      },
+      "bio": {
+        "en": "Ruler residing atop the hill at Sisarahili between Lahusa (Sirombu) and Lölöwa'u. In 1900 Ewald Krumm visited Siŵahumola's hilltop house, beside which stood a high captivity tower where captured people were held before being sold as slaves to Acehnese traders.",
+        "id": "Penguasa yang bermukim di puncak bukit Sisarahili antara Lahusa (Sirombu) dan Lölöwa'u. Pada tahun 1900 Ewald Krumm mengunjungi rumah bukit Siŵahumola yang memiliki menara tinggi tempat menahan tawanan sebelum dijual sebagai budak kepada pedagang Aceh.",
+        "nia": "Penguasa yang bermukim di puncak bukit Sisarahili antara Lahusa (Sirombu) dan Lölöwa'u. Pada tahun 1900 Ewald Krumm mengunjungi rumah bukit Siŵahumola yang memiliki menara tinggi tempat menahan tawanan sebelum dijual sebagai budak kepada pedagang Aceh."
+      },
+      "critical_note": {
+        "en": "Restoring the letter ŵ in Siŵahumola preserves authentic Li Niha pronunciation. Examining his fortified hilltop compound alongside coastal slave-trade records helps situate local raiding within wider Acehnese and colonial Indian Ocean markets.",
+        "id": "Memulihkan huruf ŵ pada nama Siŵahumola menjaga pelafalan asli Li Niha. Mengkaji benteng bukitnya bersama catatan perdagangan budak pesisir membantu menempatkan peristiwa ini dalam jejaring pasar budak Aceh dan kolonial di Samudra Hindia.",
+        "nia": "Memulihkan huruf ŵ pada nama Siŵahumola menjaga pelafalan asli Li Niha. Mengkaji benteng bukitnya bersama catatan perdagangan budak pesisir membantu menempatkan peristiwa ini dalam jejaring pasar budak Aceh dan kolonial di Samudra Hindia."
+      },
+      "place_ids": ["sisarahili"],
+      "itinerary_ids": ["1900-ewald-krumm"],
+      "year": 1900,
+      "timeline_id": "1900-krumm",
+      "nia_wiki_title": "",
+      "media": [],
+      "sources": [
+        {
+          "type": "wikipedia",
+          "label": "Sisarahili — Wikipedia Li Niha",
+          "url": "https://nia.wikipedia.org/wiki/Sisarahili"
+        },
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Slavery & Hilltop Banua Sources",
+          "url": "https://arsip.ononiha.org/"
+        }
+      ]
+    },
+    {
+      "id": "ewald-krumm",
+      "name": "Ewald Krumm",
+      "alt_names": ["E. Krumm"],
+      "lifespan": "fl. 1890s – 1900s",
+      "category": "missionary",
+      "role": {
+        "en": "Rhenish Missionary (RMG), Lahusa Station",
+        "id": "Misionaris RMG, Pos Lahusa (Sirombu)",
+        "nia": "Misionaris RMG, Pos Lahusa (Sirombu)"
+      },
+      "bio": {
+        "en": "German missionary of the Rheinische Missionsgesellschaft (RMG) stationed at Lahusa in Sirombu District (West Nias). His 1900 inland trek through Sisarahili to Lölöwa'u became one of the most documented early inland encounters in Nias mission history.",
+        "id": "Misionaris Jerman dari Rheinische Missionsgesellschaft (RMG) yang bertugas di Lahusa, Kecamatan Sirombu (Nias Barat). Perjalanannya ke pedalaman pada tahun 1900 melalui Sisarahili menuju Lölöwa'u menjadi salah satu catatan awal paling dikenal dalam sejarah misi di Nias.",
+        "nia": "Misionaris Jerman dari Rheinische Missionsgesellschaft (RMG) yang bertugas di Lahusa, Kecamatan Sirombu (Nias Barat). Perjalanannya ke pedalaman pada tahun 1900 melalui Sisarahili menuju Lölöwa'u menjadi salah satu catatan awal paling dikenal dalam sejarah misi di Nias."
+      },
+      "critical_note": {
+        "en": "Krumm's accounts provide rare eyewitness descriptions of inland hilltop banua around 1900, yet they were written for European mission supporters. Reading them alongside local Nias genealogies and Li Niha primary texts corrects one-sided colonial framing.",
+        "id": "Catatan Krumm memberi kesaksian langka tentang banua bukit pedalaman sekitar tahun 1900, namun ditulis untuk pembaca pendukung misi di Eropa. Membacanya bersama silsilah lokal dan teks primer Li Niha membantu meluruskan sudut pandang kolonial.",
+        "nia": "Catatan Krumm memberi kesaksian langka tentang banua bukit pedalaman sekitar tahun 1900, namun ditulis untuk pembaca pendukung misi di Eropa. Membacanya bersama silsilah lokal dan teks primer Li Niha membantu meluruskan sudut pandang kolonial."
+      },
+      "place_ids": ["lahusa", "sisarahili", "lolowau"],
+      "itinerary_ids": ["1900-ewald-krumm"],
+      "year": 1900,
+      "timeline_id": "1900-krumm",
+      "nia_wiki_title": "",
+      "media": [
+        {
+          "commons_file": "File:Ewald Krumm's Mission House in Lahusa, West Nias.png",
+          "caption": {
+            "en": "Ewald Krumm's mission house in Lahusa (Sirombu, West Nias), c. 1900",
+            "id": "Rumah misi Ewald Krumm di Lahusa (Sirombu, Nias Barat), sekitar 1900",
+            "nia": "Omo misi Ewald Krumm ba Lahusa (Sirombu, Nias Barat), ambö töra 1900"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "type": "commons",
+          "label": "Ewald Krumm's Mission House in Lahusa — Wikimedia Commons",
+          "commons_file": "File:Ewald Krumm's Mission House in Lahusa, West Nias.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Ewald_Krumm%27s_Mission_House_in_Lahusa,_West_Nias.png"
+        },
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — RMG Missionary Reports (1900)",
+          "url": "https://arsip.ononiha.org/"
+        }
+      ]
+    },
+    {
+      "id": "ernst-ludwig-denninger",
+      "name": "Ernst Ludwig Denninger",
+      "alt_names": ["E. L. Denninger"],
+      "lifespan": "1815 – 1876",
+      "category": "missionary",
+      "role": {
+        "en": "Pioneer Rhenish Missionary (RMG) in Gunungsitoli",
+        "id": "Misionaris Perintis RMG di Gunungsitoli",
+        "nia": "Misionaris Perintis RMG di Gunungsitoli"
+      },
+      "bio": {
+        "en": "First permanent missionary of the Rheinische Missionsgesellschaft (RMG) to arrive in Gunungsitoli in 1865. He began learning Li Niha in Padang from Nias migrants and produced early biblical translations and linguistic notes.",
+        "id": "Misionaris tetap pertama dari Rheinische Missionsgesellschaft (RMG) yang tiba di Gunungsitoli pada tahun 1865. Ia mulai mempelajari Li Niha di Padang dari perantau Nias dan menyusun terjemahan serta catatan bahasa awal.",
+        "nia": "Misionaris tetap pertama dari Rheinische Missionsgesellschaft (RMG) yang tiba di Gunungsitoli pada tahun 1865. Ia mulai mempelajari Li Niha di Padang dari perantau Nias dan menyusun terjemahan serta catatan bahasa awal."
+      },
+      "critical_note": {
+        "en": "Because Denninger worked primarily in North Nias (Gunungsitoli), his early linguistic choices helped standardize North Nias forms in mission print culture — often overshadowing South and Central Nias dialect diversity.",
+        "id": "Karena Denninger terutama bekerja di Nias Utara (Gunungsitoli), pilihan bahasanya ikut membakukan ragam Nias Utara dalam terbitan misi — yang kerap kurang mewakili keragaman dialek Nias Selatan dan Tengah.",
+        "nia": "Karena Denninger terutama bekerja di Nias Utara (Gunungsitoli), pilihan bahasanya ikut membakukan ragam Nias Utara dalam terbitan misi — yang kerap kurang mewakili keragaman dialek Nias Selatan dan Tengah."
+      },
+      "place_ids": ["gunungsitoli"],
+      "itinerary_ids": [],
+      "year": 1865,
+      "timeline_id": "1865-denninger",
+      "nia_wiki_title": "",
+      "media": [],
+      "sources": [
+        {
+          "type": "wikipedia",
+          "label": "Kota Gunungsitoli — Wikipedia Li Niha",
+          "url": "https://nia.wikipedia.org/wiki/Kota_Gunungsitoli"
+        },
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Early RMG Records (1865)",
+          "url": "https://arsip.ononiha.org/"
+        }
+      ]
+    },
+    {
+      "id": "heinrich-sundermann",
+      "name": "Heinrich Sundermann",
+      "alt_names": ["H. Sundermann"],
+      "lifespan": "1849 – 1919",
+      "category": "scientist",
+      "role": {
+        "en": "Linguist, Lexicographer & RMG Missionary",
+        "id": "Ahli Bahasa, Leksikograf & Misionaris RMG",
+        "nia": "Ahli Bahasa, Leksikograf & Misionaris RMG"
+      },
+      "bio": {
+        "en": "Missionary and prolific linguist who compiled the Niassisch-Deutsches Wörterbuch (1905), grammars of Li Niha, collections of Nias oral texts, and led the translation of the complete Bible (Soera Ni'amoni'ö, 1911).",
+        "id": "Misionaris dan ahli bahasa produktif yang menyusun kamus Niassisch-Deutsches Wörterbuch (1905), tata bahasa Li Niha, kumpulan teks lisan Nias, serta memimpin penerjemahan Alkitab lengkap (Soera Ni'amoni'ö, 1911).",
+        "nia": "Misionaris dan ahli bahasa produktif yang menyusun kamus Niassisch-Deutsches Wörterbuch (1905), tata bahasa Li Niha, kumpulan teks lisan Nias, serta memimpin penerjemahan Alkitab lengkap (Soera Ni'amoni'ö, 1911)."
+      },
+      "critical_note": {
+        "en": "Sundermann's dictionaries remain foundational for historical Li Niha vocabulary, but his translations and ethnographic glosses reflect late-19th-century missionary theology and should be cross-checked against original hoho and spoken Nias.",
+        "id": "Kamus Sundermann tetap penting untuk kosakata sejarah Li Niha, namun terjemahan dan tafsir etnografinya mencerminkan teologi misi akhir abad ke-19 dan perlu dibandingkan dengan teks hoho asli serta tutur Li Niha.",
+        "nia": "Kamus Sundermann tetap penting untuk kosakata sejarah Li Niha, namun terjemahan dan tafsir etnografinya mencerminkan teologi misi akhir abad ke-19 dan perlu dibandingkan dengan teks hoho asli serta tutur Li Niha."
+      },
+      "place_ids": ["gunungsitoli"],
+      "itinerary_ids": [],
+      "year": 1911,
+      "timeline_id": "1911-bible",
+      "nia_wiki_title": "",
+      "media": [],
+      "sources": [
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Sundermann's Linguistic Works",
+          "url": "https://arsip.ononiha.org/"
+        },
+        {
+          "type": "wikibooks",
+          "label": "Li Niha Primary Texts — Wikibuku Li Niha",
+          "url": "https://nia.wikibooks.org/"
+        }
+      ]
+    },
+    {
+      "id": "elio-modigliani",
+      "name": "Elio Modigliani",
+      "alt_names": ["E. Modigliani"],
+      "lifespan": "1860 – 1932",
+      "category": "scientist",
+      "role": {
+        "en": "Italian Anthropologist, Zoologist & Explorer",
+        "id": "Antropolog, Zoolog & Penjelajah Italia",
+        "nia": "Antropolog, Zoolog & Penjelajah Italia"
+      },
+      "bio": {
+        "en": "Italian naturalist and ethnographer who explored Nias in 1886 and published Un viaggio a Nias (1890), documenting geography, material culture, and hilltop villages of South Nias alongside extensive museum collections.",
+        "id": "Naturalis dan etnografer Italia yang menjelajahi Nias pada tahun 1886 dan menerbitkan Un viaggio a Nias (1890), mendokumentasikan geografi, budaya material, dan desa puncak bukit Nias Selatan bersama koleksi museum yang luas.",
+        "nia": "Naturalis dan etnografer Italia yang menjelajahi Nias pada tahun 1886 dan menerbitkan Un viaggio a Nias (1890), mendokumentasikan geografi, budaya material, dan desa puncak bukit Nias Selatan bersama koleksi museum yang luas."
+      },
+      "critical_note": {
+        "en": "Modigliani's Un viaggio a Nias is widely cited in international literature, yet it carries 19th-century European racial assumptions and phonetic place-name spellings. Reading his observations critically alongside Nias Wikipedia and hoho helps separate observation from bias.",
+        "id": "Buku Un viaggio a Nias karya Modigliani banyak dikutip secara internasional, namun memuat asumsi rasial Eropa abad ke-19 dan ejaan nama tempat yang menyimpang. Membacanya secara kritis bersama Wikipedia Nias dan teks hoho membantu memisahkan data lapangan dari bias kolonial.",
+        "nia": "Buku Un viaggio a Nias karya Modigliani banyak dikutip secara internasional, namun memuat asumsi rasial Eropa abad ke-19 dan ejaan nama tempat yang menyimpang. Membacanya secara kritis bersama Wikipedia Nias dan teks hoho membantu memisahkan data lapangan dari bias kolonial."
+      },
+      "place_ids": ["gunungsitoli", "bawomataluo", "telukdalam"],
+      "itinerary_ids": [],
+      "year": 1886,
+      "timeline_id": "",
+      "nia_wiki_title": "",
+      "media": [],
+      "sources": [
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Un viaggio a Nias (1890)",
+          "url": "https://arsip.ononiha.org/"
+        },
+        {
+          "type": "wikipedia",
+          "label": "Bawömataluo — Wikipedia Li Niha",
+          "url": "https://nia.wikipedia.org/wiki/Baw%C3%B6mataluo"
+        }
+      ]
+    },
+    {
+      "id": "johannes-hammerle",
+      "name": "Johannes M. Hämmerle",
+      "alt_names": ["Pastor Johannes Hämmerle", "J. M. Hämmerle"],
+      "lifespan": "1941 –",
+      "category": "cultural-figure",
+      "role": {
+        "en": "Founder of Museum Pusaka Nias & Oral Historian",
+        "id": "Pendiri Museum Pusaka Nias & Sejarawan Tradisi Lisan",
+        "nia": "Pendiri Museum Pusaka Nias & Sejarawan Tradisi Lisan"
+      },
+      "bio": {
+        "en": "Capuchin priest, anthropologist, and tireless preserver of Nias heritage who founded Museum Pusaka Nias in Gunungsitoli (1991) and published extensive transcriptions of Li Niha hoho chants, clan genealogies, and cultural histories.",
+        "id": "Imam Kapusin, antropolog, dan pelestari warisan Nias yang mendirikan Museum Pusaka Nias di Gunungsitoli (1991) serta menerbitkan banyak transkripsi hoho Li Niha, silsilah marga, dan sejarah budaya Nias.",
+        "nia": "Imam Kapusin, antropolog, dan pelestari warisan Nias yang mendirikan Museum Pusaka Nias di Gunungsitoli (1991) serta menerbitkan banyak transkripsi hoho Li Niha, silsilah marga, dan sejarah budaya Nias."
+      },
+      "critical_note": {
+        "en": "By recording and publishing original Li Niha oral poetry directly from elders (ere and satua mbanua), Hämmerle's corpus provides vital primary texts that allow Nias readers to evaluate earlier colonial literature firsthand.",
+        "id": "Dengan merekam dan menerbitkan puisi lisan Li Niha asli langsung dari para tetua (ere dan satua mbanua), karya Hämmerle menyediakan teks primer penting yang memungkinkan pembaca Nias menguji ulang literatur kolonial secara langsung.",
+        "nia": "Dengan merekam dan menerbitkan puisi lisan Li Niha asli langsung dari para tetua (ere dan satua mbanua), karya Hämmerle menyediakan teks primer penting yang memungkinkan pembaca Nias menguji ulang literatur kolonial secara langsung."
+      },
+      "place_ids": ["gunungsitoli", "gomo"],
+      "itinerary_ids": [],
+      "year": 1991,
+      "timeline_id": "1991-museum",
+      "nia_wiki_title": "",
+      "media": [],
+      "sources": [
+        {
+          "type": "hoho",
+          "label": "Hoho — Oral Tradition & Chants on Wikipedia Li Niha",
+          "url": "https://nia.wikipedia.org/wiki/Hoho"
+        },
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Museum Pusaka Nias & Oral History Works",
+          "url": "https://arsip.ononiha.org/"
+        },
+        {
+          "type": "wikibooks",
+          "label": "Raw Hoho & Oral Texts — Wikibuku Li Niha",
+          "url": "https://nia.wikibooks.org/"
+        }
+      ]
+    }
+  ]
+}

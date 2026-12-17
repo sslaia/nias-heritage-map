@@ -1,0 +1,146 @@
+# ==============================================================================
+# TEMPLATE 06 — COMPLETE STORY BUNDLE (ALL-IN-ONE!)
+# ==============================================================================
+# Use this template when you want to contribute a complete historical story in
+# a SINGLE plain-text file — including any new History Layer, Villages/Places,
+# 3D Buildings, Timeline Events, and an Itinerary!
+#
+# Delete any [SECTION] you don't need. When you run the converter script:
+#   python3 scripts/convert_content.py import content/submissions/<your-file>.txt
+# each section is automatically converted and placed into its matching JSON file:
+#   [LAYER]     -> data/layers.json
+#   [PLACE]     -> data/places.geojson
+#   [BUILDING]  -> data/buildings.geojson
+#   [TIMELINE]  -> data/timeline.json
+#   [ITINERARY] -> data/itineraries/<id>.json + data/itineraries/index.json
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. NEW HISTORY LAYER (optional — delete this section if using existing layers)
+# ------------------------------------------------------------------------------
+[LAYER]
+ID: example-new-layer
+Era: 1850 – 1900
+Color: teal
+Visible by Default: yes
+Name (EN): Example Thematic Layer
+Name (ID): Contoh Lapisan Tematik
+Name (NIA):
+Description (EN): Short description of what this historical layer covers.
+Description (ID): Deskripsi singkat mengenai cakupan lapisan sejarah ini.
+Description (NIA):
+Sources:
+- arsip | Arsip Ono Niha | https://arsip.ononiha.org/
+
+# ------------------------------------------------------------------------------
+# 2. NEW PLACES / VILLAGES (add as many [PLACE] sections as needed)
+# ------------------------------------------------------------------------------
+[PLACE]
+ID: example-village-a
+Name (Li Niha): Banua Contoh A
+Pronunciation: ba-nu-a con-toh
+Alternative Names: Desa Contoh A (Official ID)
+Type: village
+Precision: approximate
+Coordinates: 0.9100, 97.5500
+Year: 1880
+Timeline ID: 1880-example-event
+Layers: example-new-layer
+Nias Wikipedia Title:
+Summary (EN): Brief historical summary of Village A.
+Summary (ID): Ringkasan sejarah singkat Desa A.
+Summary (NIA):
+Critical Note (EN): Optional note highlighting Li Niha spelling or critical reading of colonial sources.
+Critical Note (ID): Catatan opsional mengenai ejaan Li Niha atau pembacaan kritis sumber kolonial.
+Critical Note (NIA):
+Sources:
+- wikipedia | Tanö Niha — Wikipedia Li Niha | https://nia.wikipedia.org/wiki/Tan%C3%B6_Niha
+
+[PLACE]
+ID: example-village-b
+Name (Li Niha): Banua Contoh B
+Type: historical_site
+Precision: historical_site
+Coordinates: 0.9050, 97.5900
+Year: 1880
+Timeline ID: 1880-example-event
+Layers: example-new-layer
+Summary (EN): Brief historical summary of Village B.
+Summary (ID): Ringkasan sejarah singkat Desa B.
+Summary (NIA):
+
+# ------------------------------------------------------------------------------
+# 3. 3D BUILDINGS / STRUCTURES (optional)
+# ------------------------------------------------------------------------------
+[BUILDING]
+ID: bldg-example-village-a-house
+Place ID: example-village-a
+Name (Li Niha): Omo Sebua Banua Contoh A
+Type: omo_sebua
+Status: historical
+Height: 16
+Color: ochre
+Coordinates: 0.9100, 97.5500
+Size: 32 x 26
+Description (EN): Illustrative footprint of the historic chief's house.
+Description (ID): Denah ilustratif rumah besar kepala adat bersejarah.
+Description (NIA):
+
+# ------------------------------------------------------------------------------
+# 4. TOP HISTORY TIMELINE EVENT (optional)
+# ------------------------------------------------------------------------------
+[TIMELINE]
+ID: 1880-example-event
+Year: 1880
+Year Label: 1880
+Color: teal
+Itinerary ID: 1880-example-journey
+Title (EN): Example Historical Journey (1880)
+Title (ID): Contoh Perjalanan Sejarah (1880)
+Title (NIA):
+Wiki URL: https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha
+
+# ------------------------------------------------------------------------------
+# 5. HISTORICAL ITINERARY + STOPS (optional)
+# ------------------------------------------------------------------------------
+[ITINERARY]
+ID: 1880-example-journey
+Year: 1880
+Timeline ID: 1880-example-event
+Color: teal
+Layers: example-new-layer
+Title (EN): 1880: Example Journey from Banua A to Banua B
+Title (ID): 1880: Contoh Perjalanan dari Banua A ke Banua B
+Title (NIA):
+Summary (EN): Short overview of the journey.
+Summary (ID): Ringkasan singkat perjalanan ini.
+Summary (NIA):
+Route Note (EN): Illustrative route connecting the two historic villages.
+Route Note (ID): Jalur ilustratif yang menghubungkan kedua desa bersejarah.
+Route Note (NIA):
+
+[STOP]
+Short Label: Banua Contoh A
+Place ID: example-village-a
+Building ID: bldg-example-village-a-house
+Date Label: 1880 · Departure
+Title (EN): Starting Point at Banua Contoh A
+Title (ID): Titik Awal di Banua Contoh A
+Title (NIA):
+Narrative (EN): What happened at the first stop.
+Narrative (ID): Apa yang terjadi di perhentian pertama.
+Narrative (NIA):
+Critical Reading (EN): Critical historiographical reflection for stop 1.
+Critical Reading (ID): Refleksi historiografis kritis untuk perhentian 1.
+Critical Reading (NIA):
+
+[STOP]
+Short Label: Banua Contoh B
+Place ID: example-village-b
+Date Label: 1880 · Arrival
+Title (EN): Arrival at Banua Contoh B
+Title (ID): Tiba di Banua Contoh B
+Title (NIA):
+Narrative (EN): What happened at the second stop.
+Narrative (ID): Apa yang terjadi di perhentian kedua.
+Narrative (NIA):

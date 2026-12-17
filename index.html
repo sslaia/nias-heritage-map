@@ -150,7 +150,7 @@
     <!-- Mobile Backdrop for Left Sidebar Drawer -->
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Left Exploration Sidebar (History Layers & Itineraries) -->
+    <!-- Left Exploration Sidebar (History Layers & Personage) -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-drawer-header mobile-only">
         <span class="sidebar-drawer-title" id="sidebar-drawer-title">Menu</span>
@@ -169,24 +169,25 @@
         <button id="tab-layers" class="tab-btn active" role="tab" aria-selected="true">
           History Layers
         </button>
-        <button id="tab-journeys" class="tab-btn" role="tab" aria-selected="false">
-          Itineraries
+        <button id="tab-personages" class="tab-btn" role="tab" aria-selected="false">
+          Personage
         </button>
       </nav>
 
-      <!-- Tab 1: History Layers -->
+      <!-- Tab 1: History Layers (includes Historical Itineraries layer & player) -->
       <section id="panel-layers" class="sidebar-body">
-        <p id="layers-intro" class="panel-intro"></p>
-        <div id="layers-list" class="layers-list"></div>
-      </section>
-
-      <!-- Tab 2: Historical Itineraries -->
-      <section id="panel-journeys" class="sidebar-body hidden">
-        <div id="journeys-catalog">
-          <p id="journeys-intro" class="panel-intro"></p>
-          <div id="journeys-list" class="journeys-list"></div>
+        <div id="layers-catalog">
+          <p id="layers-intro" class="panel-intro"></p>
+          <div id="layers-list" class="layers-list"></div>
         </div>
         <div id="journey-player" class="journey-player hidden"></div>
+      </section>
+
+      <!-- Tab 2: Personage (Tokoh) -->
+      <section id="panel-personages" class="sidebar-body hidden">
+        <p id="personages-intro" class="panel-intro"></p>
+        <div id="personage-filters" class="personage-filters" role="group" aria-label="Filter personages by category"></div>
+        <div id="personages-list" class="personages-list"></div>
       </section>
 
       <!-- Compact Map Legend -->

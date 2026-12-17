@@ -116,6 +116,35 @@
           "url": "https://nia.wikibooks.org/"
         }
       ]
+    },
+    {
+      "id": "historical-itineraries",
+      "kind": "itineraries",
+      "color": "#B45309",
+      "era": "1900 – Present",
+      "defaultVisible": true,
+      "name": {
+        "en": "Historical Itineraries",
+        "id": "Rute Perjalanan Sejarah",
+        "nia": "Rute Perjalanan Sejarah"
+      },
+      "description": {
+        "en": "Georeferenced historical journeys across Tanö Niha — follow documented routes stop-by-stop and compare outside travel accounts against primary Nias sources.",
+        "id": "Rute perjalanan sejarah tergeoreferensi melintasi Tanö Niha — telusuri catatan perjalanan perhentian demi perhentian dan bandingkan dengan sumber primer asli Nias.",
+        "nia": "Rute perjalanan sejarah tergeoreferensi melintasi Tanö Niha — telusuri catatan perjalanan perhentian demi perhentian dan bandingkan dengan sumber primer asli Nias."
+      },
+      "sources": [
+        {
+          "type": "arsip",
+          "label": "Arsip Ono Niha — Travel Accounts & Expedition Reports",
+          "url": "https://arsip.ononiha.org/"
+        },
+        {
+          "type": "wikibooks",
+          "label": "Primary Accounts — Wikibuku Li Niha",
+          "url": "https://nia.wikibooks.org/"
+        }
+      ]
     }
   ]
 }

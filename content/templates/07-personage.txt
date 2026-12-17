@@ -1,0 +1,42 @@
+# =============================================================================
+# NIAS HERITAGE MAP — PERSONAGE (TOKOH) TEMPLATE
+# =============================================================================
+# Copy this file to content/submissions/<name>.txt, fill it in, and run:
+#   python3 scripts/convert_content.py import content/submissions/<name>.txt
+#
+# Categories:
+#   historical-leader  (Historical Leaders / Pemimpin Sejarah)
+#   cultural-figure    (Cultural Figures / Tokoh Budaya)
+#   scientist          (Scientists & Scholars / Ilmuwan & Peneliti)
+#   missionary         (Missionaries / Misionaris)
+#   notable            (Notable Figures / Tokoh Terkenal)
+# =============================================================================
+
+[PERSONAGE]
+ID: example-personage
+Name: Full Name (with Li Niha diacritics ö, ŵ, ' where applicable)
+Alternative Names: Alternative spelling; Honorific or title
+Lifespan: 1850 – 1920
+Category: historical-leader
+Role (EN): Short role or title in English
+Role (ID): Peran atau gelar singkat dalam Bahasa Indonesia
+Role (NIA):
+Places: lolowau, sisarahili
+Itineraries: 1900-ewald-krumm
+Year: 1900
+Timeline ID: 1900-krumm
+Nias Wikipedia Title:
+Bio (EN): Concise biography explaining this person's connection to Tanö Niha history, culture, science, or society.
+Bio (ID): Biografi singkat yang menjelaskan keterkaitan tokoh ini dengan sejarah, budaya, ilmu pengetahuan, atau masyarakat Tanö Niha.
+Bio (NIA):
+Critical Note (EN): Optional note comparing colonial/outside portrayals with Nias primary texts (hoho, Wikibooks, Arsip Ono Niha).
+Critical Note (ID): Catatan kritis opsional yang membandingkan penggambaran kolonial dengan sumber primer asli Nias.
+Critical Note (NIA):
+Photos:
+# - File:Example_Portrait.jpg
+#   Caption (EN): Historical photograph caption
+#   Caption (ID): Keterangan foto bersejarah
+#   Caption (NIA):
+Sources:
+- arsip | Arsip Ono Niha — Related Book or Article | https://arsip.ononiha.org/
+- wikipedia | Related Article — Wikipedia Li Niha | https://nia.wikipedia.org/

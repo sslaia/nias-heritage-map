@@ -15,11 +15,33 @@ export function normalizeNias(str) {
     .trim();
 }
 
-export function searchHeritage(query, { places, buildings, itineraries, lang }) {
+export function searchHeritage(query, { places, buildings, itineraries, personages = [], lang }) {
   const q = normalizeNias(query);
   if (!q) return [];
 
   const results = [];
+
+  for (const person of personages) {
+    const haystack = [
+      person.name,
+      ...(person.alt_names || []),
+      person.lifespan,
+      pickLang(person.role, lang),
+      pickLang(person.bio, lang),
+    ]
+      .map(normalizeNias)
+      .join(' ');
+
+    if (haystack.includes(q)) {
+      results.push({
+        kind: 'personage',
+        id: person.id,
+        title: person.name,
+        meta: [pickLang(person.role, lang), person.lifespan].filter(Boolean).join(' · '),
+        personage: person,
+      });
+    }
+  }
 
   for (const feature of places.features) {
     const p = feature.properties;

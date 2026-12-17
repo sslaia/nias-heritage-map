@@ -1,5 +1,7 @@
 # Nias Heritage Map — Content & Data Contributor Guide
 
+> **Prefer plain text over JSON?** You don't have to edit JSON by hand! See **[content/README.md](./content/README.md)** and the ready-to-fill templates in [`content/templates/`](./content/templates/), then run `python3 scripts/convert_content.py import <your-file.txt>` to automatically convert and update all JSON/GeoJSON files below.
+
 This guide explains how to expand **Nias Heritage Map** without writing any JavaScript or CSS. Every history layer, village, building, historical itinerary, source link, and UI translation lives in plain text **JSON / GeoJSON** files inside `data/` and `i18n/`.
 
 ---
@@ -8,12 +10,13 @@ This guide explains how to expand **Nias Heritage Map** without writing any Java
 
 ```text
 data/
-├── layers.json                ← Defines History Layers (each has a unique "id")
+├── layers.json                ← Defines History Layers (including the Historical Itineraries layer)
 ├── places.geojson             ← Villages & sites (linked to layers via "layers": ["..."])
 ├── buildings.geojson          ← 3D village structures (linked to a place via "place_id")
 ├── timeline.json              ← Top collapsible History Timeline linked to Nias Wikipedia
+├── personages.json            ← Personage (Tokoh) directory & categories (links to places & itineraries)
 └── itineraries/
-    ├── index.json             ← Registry listing every itinerary shown in the UI
+    ├── index.json             ← Registry listing every itinerary shown inside the Historical Itineraries layer
     └── 1900-ewald-krumm.json  ← One file per historical journey (links to "place_id" & "layers")
 
 i18n/
@@ -39,7 +42,9 @@ i18n/
 
 ## 2. How to Add a History Layer (`data/layers.json`)
 
-History layers are the backbone of Nias Heritage Map and can grow indefinitely. Each layer appears in the **History Layers** sidebar with its own toggle, color dot, era label, description, and expandable archive links.
+History layers are the backbone of Nias Heritage Map and can grow indefinitely. Each layer appears in the **History Layers** sidebar tab with its own toggle, color dot, era label, description, and expandable archive links.
+
+> **Special Itineraries Layer:** `historical-itineraries` in `data/layers.json` carries `"kind": "itineraries"`. When toggled on, it displays every journey registered in `data/itineraries/index.json` right inside the layer card; clicking **Explore Journey** opens the interactive stop-by-stop player inside the **History Layers** tab.
 
 Open `data/layers.json` and append a new object inside the `"layers": [ ... ]` array:
 
@@ -78,6 +83,7 @@ Open `data/layers.json` and append a new object inside the `"layers": [ ... ]` a
 | Field | Required | Notes |
 |---|---|---|
 | `id` | Yes | Unique lowercase slug (no spaces), e.g., `"megalithic-gomo"`. Used inside `places.geojson` and itineraries. |
+| `kind` | No | Leave omitted for normal place layers; set `"itineraries"` on the built-in Historical Itineraries layer (`historical-itineraries`). |
 | `color` | Yes | Hex color code (e.g., `"#B45309"`, `"#991B1B"`, `"#1D4ED8"`, `"#0F766E"`, `"#6D28D9"`). Places inherit the color of their first active layer. |
 | `era` | Yes | Short time range displayed under the layer title (e.g., `"1865 – 1940"`). |
 | `defaultVisible` | No | `true` (checked on load) or `false` (unchecked until toggled on — useful once you have many layers!). |
@@ -206,7 +212,7 @@ Add a new `Polygon` feature to `"features": [ ... ]` in `data/buildings.geojson`
 
 ## 5. How to Create a Historical Itinerary
 
-Creating a new historical journey takes **two steps**:
+Historical itineraries appear inside the **Historical Itineraries** item of the **History Layers** tab (and can also be launched from linked **Personage** profiles, search results, or the top **History Timeline**). Creating a new historical journey takes **two steps**:
 
 ### Step A — Create the Itinerary File (`data/itineraries/<slug>.json`)
 Create a new file such as `data/itineraries/1865-denninger-gunungsitoli.json`:
@@ -315,6 +321,67 @@ Add a matching entry to `"itineraries": [ ... ]` in `data/itineraries/index.json
 
 ---
 
+## 5b. How to Add a Personage / Tokoh (`data/personages.json`)
+
+The second tab in the left sidebar — **Personage** (Indonesian: **Tokoh**) — highlights historical leaders, cultural figures, scientists & scholars, missionaries, and other well-known figures connected to Tanö Niha.
+
+Open `data/personages.json` and append an entry inside `"personages": [ ... ]`:
+
+```json
+{
+  "id": "w-l-steinhart",
+  "name": "W. L. Steinhart",
+  "alt_names": ["Willem Leonard Steinhart"],
+  "lifespan": "1898 – 1973",
+  "category": "scientist",
+  "role": {
+    "en": "Missionary-Scholar & Recorder of Li Niha Hoho",
+    "id": "Peneliti & Perekam Hoho Li Niha",
+    "nia": "Peneliti & Perekam Hoho Li Niha"
+  },
+  "bio": {
+    "en": "Recorded and published extensive Li Niha hoho oral poetry from South Nias and the Batu Islands, preserving primary oral literature.",
+    "id": "Merekam dan menerbitkan kumpulan puisi lisan hoho Li Niha dari Nias Selatan dan Kepulauan Batu, melestarikan sastra lisan primer.",
+    "nia": "Merekam dan menerbitkan kumpulan puisi lisan hoho Li Niha dari Nias Selatan dan Kepulauan Batu, melestarikan sastra lisan primer."
+  },
+  "critical_note": {
+    "en": "Provides crucial primary Li Niha transcriptions that can be compared directly against colonial ethnographies.",
+    "id": "Menyediakan transkripsi primer Li Niha penting yang dapat dibandingkan langsung dengan etnografi kolonial.",
+    "nia": "Menyediakan transkripsi primer Li Niha penting yang dapat dibandingkan langsung dengan etnografi kolonial."
+  },
+  "place_ids": ["gomo", "bawomataluo"],
+  "itinerary_ids": [],
+  "year": 1937,
+  "timeline_id": "",
+  "nia_wiki_title": "",
+  "media": [],
+  "sources": [
+    {
+      "type": "hoho",
+      "label": "Hoho — Original Texts on Wikipedia Li Niha",
+      "url": "https://nia.wikipedia.org/wiki/Hoho"
+    },
+    {
+      "type": "arsip",
+      "label": "Arsip Ono Niha — Steinhart Hoho Collections",
+      "url": "https://arsip.ononiha.org/"
+    }
+  ]
+}
+```
+
+### Standard Personage Categories
+Use one of the category IDs defined in `"categories"` at the top of `data/personages.json` (or add new categories there):
+- `"historical-leader"` — Historical Leaders (*Pemimpin Sejarah*)
+- `"cultural-figure"` — Cultural Figures (*Tokoh Budaya*)
+- `"scientist"` — Scientists & Scholars (*Ilmuwan & Peneliti*)
+- `"missionary"` — Missionaries (*Misionaris*)
+- `"notable"` — Notable Figures (*Tokoh Terkenal*)
+
+Clicking a personage card opens their profile in the right detail drawer, flies to their primary linked place (`place_ids[0]`), syncs the top timeline (`timeline_id` / `year`), and displays clickable links to all related places, itineraries, Wikimedia Commons photos, Nias Wikipedia, and archival sources.
+
+---
+
 ## 6. Source Badges & Wikimedia Commons Photos
 
 Anywhere a `"sources"` array appears (on a **layer**, a **place**, or an **itinerary stop**), use one of these 5 `"type"` values for consistent, color-coded scholarly badges:
@@ -379,7 +446,7 @@ Each item inside `"events": [ ... ]` supports:
 2. Replace each Indonesian placeholder value on the right-hand side with Li Niha.
 3. **Keep curly-brace placeholders untouched:** `{count}`, `{current}`, and `{total}` are replaced dynamically by the app.
 4. When your translation is ready, change `"niaTranslationNotice"` to an empty string (`""`) to hide the yellow placeholder banner at the top of the sidebar.
-5. For historical content (layer names, place summaries, critical notes, and itinerary narratives), fill in the `"nia"` fields directly inside `data/layers.json`, `data/places.geojson`, `data/buildings.geojson`, and `data/itineraries/*.json`.
+5. For historical content (layer names, place summaries, personage biographies, critical notes, and itinerary narratives), fill in the `"nia"` fields directly inside `data/layers.json`, `data/places.geojson`, `data/buildings.geojson`, `data/personages.json`, and `data/itineraries/*.json`.
 
 ---
 

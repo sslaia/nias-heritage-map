@@ -1,0 +1,122 @@
+# ==============================================================================
+# TEMPLATE 05 — HISTORICAL ITINERARY  (goes into: data/itineraries/<id>.json
+#                                      AND updates: data/itineraries/index.json)
+# ==============================================================================
+# HOW TO USE:
+#   1. Copy this file into content/submissions/ (e.g. 1865-denninger.txt).
+#   2. Write one [ITINERARY] section followed by as many [STOP] sections as needed.
+#   3. The script automatically:
+#        - Creates data/itineraries/<id>.json
+#        - Registers it in data/itineraries/index.json
+#        - Numbers the stops (1, 2, 3...)
+#        - Connects the stops into a map route line (unless you provide custom Route points)
+#        - Pulls stop coordinates from Place ID if you leave Coordinates blank
+#        - Sets clean 3D camera angles automatically (unless you customize Camera)
+# ==============================================================================
+
+[ITINERARY]
+# Optional — lowercase slug, e.g. "1865-denninger-gunungsitoli"
+ID: 1865-denninger-gunungsitoli
+
+# Required — year or range shown on the journey badge
+Year: 1865
+
+# Optional — matches an event ID in data/timeline.json to sync the top timeline
+Timeline ID: 1865-denninger
+
+# Optional — color name (ochre, crimson, blue, teal, purple) or hex code
+Color: blue
+
+# Optional — comma-separated Layer IDs to automatically enable when journey starts
+Layers: missionary-colonial
+
+# Required (at least one language)
+Title (EN): 1865: Early Mission Arrival in Gunungsitoli
+Title (ID): 1865: Kedatangan Misi Awal di Gunungsitoli
+Title (NIA):
+
+# Optional — short route summary shown on the journey card (auto-built from Stops if left blank)
+Subtitle (EN): Gunungsitoli → Ombölata
+Subtitle (ID): Gunungsitoli → Ombölata
+Subtitle (NIA):
+
+# Required (at least one language) — overview paragraph shown in the journey player
+Summary (EN): Overview paragraph describing the historical journey, its context, and why it matters.
+Summary (ID): Paragraf ringkasan yang menjelaskan perjalanan sejarah ini, konteksnya, dan maknanya.
+Summary (NIA):
+
+# Optional — note explaining whether the route path is exact or reconstructed
+Route Note (EN): Route path is illustrative based on 19th-century missionary accounts.
+Route Note (ID): Jalur perjalanan bersifat ilustratif berdasarkan catatan misi abad ke-19.
+Route Note (NIA):
+
+# Optional — custom intermediate footpath coordinates (paste from Google Maps, one per line).
+# Leave commented out to automatically draw the route straight through each [STOP].
+# Route:
+# - 1.2833, 97.6170
+# - 1.2500, 97.6300
+# - 1.2100, 97.6500
+
+# ------------------------------------------------------------------------------
+# STOPS — add one [STOP] block for each stop along the journey (in order)
+# ------------------------------------------------------------------------------
+
+[STOP]
+# Optional — short name on the step button (defaults to Place name)
+Short Label: Gunungsitoli
+
+# Optional (recommended) — links this stop to a Place in data/places.geojson
+Place ID: gunungsitoli
+
+# Optional — highlights a 3D building from data/buildings.geojson
+Building ID:
+
+# Optional — can be left blank if Place ID already exists in data/places.geojson
+Coordinates: 1.2833, 97.6170
+
+# Optional — fine-tune 3D view (zoom: 13–17, pitch: 0–65, bearing: -180..180)
+# Leave blank for sensible automatic 3D framing!
+Camera: zoom=13.5, pitch=45, bearing=-20
+
+# Optional — shown above the stop title
+Date Label: 1865 · Arrival
+
+# Required (at least one language)
+Title (EN): Arrival at Gunungsitoli
+Title (ID): Tiba di Gunungsitoli
+Title (NIA):
+
+# Required (at least one language)
+Narrative (EN): Narrative account of what happened at this stop.
+Narrative (ID): Kisah peristiwa yang terjadi di perhentian ini.
+Narrative (NIA):
+
+# Optional — critical historiographical note comparing colonial & Nias sources
+Critical Reading (EN): Compare European mission reports with local oral histories and Li Niha primary texts.
+Critical Reading (ID): Bandingkan laporan misi Eropa dengan tradisi lisan setempat dan teks primer Li Niha.
+Critical Reading (NIA):
+
+# Optional — Wikimedia Commons archival photos for this stop
+Photos:
+# - File:Example_Photo.jpg
+#   Caption (EN): Photo description
+#   Caption (ID): Keterangan foto
+#   Caption (NIA):
+
+# Optional — sources for this stop (type | Label | URL)
+Sources:
+- wikipedia | Kota Gunungsitoli — Wikipedia Li Niha | https://nia.wikipedia.org/wiki/Kota_Gunungsitoli
+- arsip | Arsip Ono Niha — 1865 Records | https://arsip.ononiha.org/
+
+
+[STOP]
+Short Label: Second Stop
+Place ID:
+Coordinates: 1.2100, 97.6500
+Date Label: 1865 · Inland Visit
+Title (EN): Second Stop Title
+Title (ID): Judul Perhentian Kedua
+Title (NIA):
+Narrative (EN): Narrative for the second stop.
+Narrative (ID): Narasi untuk perhentian kedua.
+Narrative (NIA):

@@ -226,9 +226,9 @@ export function applyStaticTranslations(terrainEnabled) {
   document.getElementById('label-terrain').textContent = terrainEnabled ? t('terrain3D') : t('terrain2D');
   document.getElementById('label-reset').textContent = t('resetView');
   document.getElementById('tab-layers').textContent = t('tabLayers');
-  document.getElementById('tab-journeys').textContent = t('tabJourneys');
+  document.getElementById('tab-personages').textContent = t('tabPersonages');
   document.getElementById('layers-intro').textContent = t('layersIntro');
-  document.getElementById('journeys-intro').textContent = t('journeysIntro');
+  document.getElementById('personages-intro').textContent = t('personagesIntro');
   document.getElementById('legend-title').textContent = t('mapLegendTitle');
   document.getElementById('legend-building').textContent = t('legendBuilding');
   document.getElementById('legend-route').textContent = t('legendRoute');
@@ -266,17 +266,52 @@ export function applyStaticTranslations(terrainEnabled) {
   }
 }
 
-export function renderLayersPanel({ layers, activeLayerIds, places, onToggleLayer }) {
+export function renderLayersPanel({
+  layers,
+  activeLayerIds,
+  places,
+  itineraries = [],
+  onToggleLayer,
+  onStartItinerary,
+}) {
   const container = document.getElementById('layers-list');
   const lang = getLang();
 
   container.innerHTML = layers
     .map((layer) => {
       const checked = activeLayerIds.has(layer.id);
-      const count = places.features.filter((f) => (f.properties.layers || []).includes(layer.id)).length;
+      const isItinerariesLayer = layer.kind === 'itineraries';
+      const count = isItinerariesLayer
+        ? itineraries.length
+        : places.features.filter((f) => (f.properties.layers || []).includes(layer.id)).length;
+      const countText = isItinerariesLayer
+        ? t('itinerariesCount', { count })
+        : t('placesCount', { count });
+
+      const itinerariesHtml =
+        isItinerariesLayer && checked && itineraries.length
+          ? `
+            <div class="layer-itineraries-list">
+              ${itineraries
+                .map(
+                  (itin) => `
+                  <div class="layer-itinerary-item" style="border-left-color:${escapeHtml(itin.color || layer.color || '#B45309')}">
+                    <span class="journey-year-badge">${escapeHtml(itin.year)}</span>
+                    <h4 class="layer-itinerary-title">${escapeHtml(pickLang(itin.title, lang))}</h4>
+                    <p class="layer-itinerary-subtitle">${escapeHtml(pickLang(itin.subtitle, lang))}</p>
+                    <button class="primary-btn compact-btn" type="button" data-itinerary-id="${escapeHtml(itin.id)}">
+                      ${escapeHtml(t('startJourney'))}
+                    </button>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          `
+          : '';
 
       return `
-        <article class="layer-card ${checked ? '' : 'inactive'}">
+        <article class="layer-card ${checked ? '' : 'inactive'} ${isItinerariesLayer ? 'layer-card-itineraries' : ''}">
           <div class="layer-header">
             <div class="layer-title-wrap">
               <span class="layer-dot" style="background:${escapeHtml(layer.color)}"></span>
@@ -285,7 +320,7 @@ export function renderLayersPanel({ layers, activeLayerIds, places, onToggleLaye
                 <div class="layer-meta">
                   <span>${escapeHtml(layer.era)}</span>
                   <span>·</span>
-                  <span>${escapeHtml(t('placesCount', { count }))}</span>
+                  <span>${escapeHtml(countText)}</span>
                 </div>
               </div>
             </div>
@@ -295,6 +330,7 @@ export function renderLayersPanel({ layers, activeLayerIds, places, onToggleLaye
             </label>
           </div>
           <p class="layer-desc">${escapeHtml(pickLang(layer.description, lang))}</p>
+          ${itinerariesHtml}
           ${
             layer.sources?.length
               ? `
@@ -318,47 +354,131 @@ export function renderLayersPanel({ layers, activeLayerIds, places, onToggleLaye
     });
   });
 
+  container.querySelectorAll('button[data-itinerary-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      onStartItinerary?.(btn.dataset.itineraryId);
+    });
+  });
+
   hydrateCommonsMedia(container);
 }
 
-export function renderJourneysCatalog({ itineraries, onStartItinerary }) {
-  const listEl = document.getElementById('journeys-list');
-  const lang = getLang();
+export function renderPersonagesPanel({
+  categories = [],
+  personages = [],
+  activeCategory = 'all',
+  selectedPersonageId = null,
+  places,
+  onSelectCategory,
+  onSelectPersonage,
+}) {
+  const filtersEl = document.getElementById('personage-filters');
+  const listEl = document.getElementById('personages-list');
+  if (!filtersEl || !listEl) return;
 
-  listEl.innerHTML = itineraries
-    .map(
-      (itin) => `
-      <article class="journey-card" style="border-left-color:${escapeHtml(itin.color || '#B45309')}">
-        <span class="journey-year-badge">${escapeHtml(itin.year)}</span>
-        <h3>${escapeHtml(pickLang(itin.title, lang))}</h3>
-        <p class="journey-route-subtitle">${escapeHtml(pickLang(itin.subtitle, lang))}</p>
-        <button class="primary-btn" data-itinerary-id="${escapeHtml(itin.id)}">
-          ${escapeHtml(t('startJourney'))}
+  const lang = getLang();
+  const categoryMap = new Map(categories.map((c) => [c.id, c]));
+
+  filtersEl.innerHTML = categories
+    .map((cat) => {
+      const count =
+        cat.id === 'all'
+          ? personages.length
+          : personages.filter((p) => p.category === cat.id).length;
+      const isActive = cat.id === activeCategory;
+      return `
+        <button
+          type="button"
+          class="category-pill ${isActive ? 'active' : ''}"
+          data-personage-cat="${escapeHtml(cat.id)}"
+          aria-pressed="${String(isActive)}"
+        >
+          <span>${escapeHtml(pickLang(cat.label, lang))}</span>
+          <span class="category-pill-count">${count}</span>
         </button>
-      </article>
-    `
-    )
+      `;
+    })
     .join('');
 
-  listEl.querySelectorAll('button[data-itinerary-id]').forEach((btn) => {
-    btn.addEventListener('click', () => onStartItinerary(btn.dataset.itineraryId));
+  filtersEl.querySelectorAll('button[data-personage-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => onSelectCategory(btn.dataset.personageCat));
+  });
+
+  const filtered =
+    activeCategory === 'all'
+      ? personages
+      : personages.filter((p) => p.category === activeCategory);
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<p class="panel-empty">${escapeHtml(t('personagesEmpty'))}</p>`;
+    return;
+  }
+
+  const placeNameMap = new Map(
+    (places?.features || []).map((f) => [f.properties.id, f.properties.name_nia])
+  );
+
+  listEl.innerHTML = filtered
+    .map((person) => {
+      const cat = categoryMap.get(person.category);
+      const catLabel = cat ? pickLang(cat.label, lang) : person.category;
+      const isSelected = person.id === selectedPersonageId;
+      const linkedPlaceNames = (person.place_ids || [])
+        .map((id) => placeNameMap.get(id))
+        .filter(Boolean);
+
+      return `
+        <article class="personage-card ${isSelected ? 'selected' : ''}" data-personage-id="${escapeHtml(person.id)}" tabindex="0" role="button">
+          <div class="personage-card-top">
+            <span class="personage-cat-badge cat-${escapeHtml(person.category || 'notable')}">${escapeHtml(catLabel)}</span>
+            ${person.lifespan ? `<span class="personage-lifespan">${escapeHtml(person.lifespan)}</span>` : ''}
+          </div>
+          <h3 class="personage-name">${escapeHtml(person.name)}</h3>
+          ${person.role ? `<p class="personage-role">${escapeHtml(pickLang(person.role, lang))}</p>` : ''}
+          <p class="personage-bio-preview">${escapeHtml(pickLang(person.bio, lang))}</p>
+          <div class="personage-card-footer">
+            <div class="personage-places-chips">
+              ${linkedPlaceNames
+                .slice(0, 3)
+                .map((name) => `<span class="personage-mini-chip">${escapeHtml(name)}</span>`)
+                .join('')}
+            </div>
+            <span class="personage-open-link">${escapeHtml(t('personageViewProfile'))} →</span>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  listEl.querySelectorAll('.personage-card[data-personage-id]').forEach((card) => {
+    const activate = () => {
+      const person = personages.find((p) => p.id === card.dataset.personageId);
+      if (person) onSelectPersonage(person);
+    };
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
   });
 }
 
 export function renderJourneyPlayer({ itinerary, stepIndex, onStepChange, onExit }) {
-  const catalogEl = document.getElementById('journeys-catalog');
+  const catalogEl = document.getElementById('layers-catalog');
   const playerEl = document.getElementById('journey-player');
   const lang = getLang();
 
   if (!itinerary) {
-    catalogEl.classList.remove('hidden');
-    playerEl.classList.add('hidden');
-    playerEl.innerHTML = '';
+    catalogEl?.classList.remove('hidden');
+    playerEl?.classList.add('hidden');
+    if (playerEl) playerEl.innerHTML = '';
     return;
   }
 
-  catalogEl.classList.add('hidden');
-  playerEl.classList.remove('hidden');
+  catalogEl?.classList.add('hidden');
+  playerEl?.classList.remove('hidden');
 
   const stop = itinerary.stops[stepIndex];
   const total = itinerary.stops.length;
@@ -584,6 +704,195 @@ export async function renderPlaceDetail({ feature, buildings, onZoomBuilding }) 
     const slot = document.getElementById('wiki-live-slot');
     // Guard against race conditions if user clicked another place while loading
     if (!slot || titleEl.textContent !== p.name_nia || !activePlaceId) return;
+
+    if (wiki && wiki.extract) {
+      slot.innerHTML = `
+        <div class="wiki-card-body">
+          ${wiki.thumbnail ? `<img class="wiki-thumb" src="${escapeHtml(wiki.thumbnail)}" alt="${escapeHtml(wiki.title)}" />` : ''}
+          <div>
+            <p class="wiki-extract">${escapeHtml(wiki.extract)}</p>
+            <a class="wiki-link" href="${escapeHtml(wiki.url)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(t('wikiReadMore'))}
+            </a>
+          </div>
+        </div>
+      `;
+    } else if (wiki) {
+      slot.innerHTML = `
+        <p class="wiki-extract">${escapeHtml(t('wikiUnavailable'))}</p>
+        <a class="wiki-link" href="${escapeHtml(wiki.url)}" target="_blank" rel="noopener noreferrer">
+          ${escapeHtml(t('wikiReadMore'))}
+        </a>
+      `;
+    }
+  }
+}
+
+export async function renderPersonageDetail({
+  personage,
+  categories = [],
+  places,
+  itineraries = [],
+  onSelectPlace,
+  onStartItinerary,
+}) {
+  const panel = document.getElementById('detail-panel');
+  const titleEl = document.getElementById('detail-title');
+  const pronEl = document.getElementById('detail-pronunciation');
+  const badgeEl = document.getElementById('detail-precision-badge');
+  const contentEl = document.getElementById('detail-content');
+  const lang = getLang();
+
+  if (!personage) {
+    panel.classList.add('hidden');
+    return;
+  }
+
+  panel.classList.remove('hidden');
+
+  const catObj = categories.find((c) => c.id === personage.category);
+  const catLabel = catObj ? pickLang(catObj.label, lang) : personage.category || '';
+
+  badgeEl.className = `precision-badge personage-cat-badge cat-${personage.category || 'notable'}`;
+  badgeEl.textContent = catLabel;
+
+  titleEl.textContent = personage.name;
+  pronEl.textContent = [pickLang(personage.role, lang), personage.lifespan].filter(Boolean).join(' · ');
+
+  const relatedPlaces = (personage.place_ids || [])
+    .map((pid) => places?.features.find((f) => f.properties.id === pid))
+    .filter(Boolean);
+
+  const relatedItineraries = (personage.itinerary_ids || [])
+    .map((iid) => itineraries.find((i) => i.id === iid))
+    .filter(Boolean);
+
+  contentEl.innerHTML = `
+    ${
+      personage.alt_names?.length
+        ? `
+          <div>
+            <div class="detail-section-title">${escapeHtml(t('personageAltNames'))}</div>
+            <div class="alt-names-row">
+              ${personage.alt_names.map((n) => `<span class="alt-name-chip">${escapeHtml(n)}</span>`).join('')}
+            </div>
+          </div>
+        `
+        : ''
+    }
+
+    <p class="detail-summary">${escapeHtml(pickLang(personage.bio, lang))}</p>
+
+    ${
+      personage.media?.length
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('mediaSectionTitle'))}</h3>
+            ${renderMediaGalleryHtml(personage.media)}
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      personage.critical_note
+        ? `
+          <div class="critical-box">
+            <div class="critical-box-title">${escapeHtml(t('criticalNoteTitle'))}</div>
+            <p>${escapeHtml(pickLang(personage.critical_note, lang))}</p>
+          </div>
+        `
+        : ''
+    }
+
+    ${
+      relatedPlaces.length
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('personageRelatedPlaces'))}</h3>
+            <div class="related-links-list">
+              ${relatedPlaces
+                .map(
+                  (f) => `
+                  <button type="button" class="related-link-btn" data-person-place="${escapeHtml(f.properties.id)}">
+                    <span>${escapeHtml(f.properties.name_nia)}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      relatedItineraries.length
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('personageRelatedItineraries'))}</h3>
+            <div class="related-links-list">
+              ${relatedItineraries
+                .map(
+                  (itin) => `
+                  <button type="button" class="related-link-btn itinerary-link" data-person-itin="${escapeHtml(itin.id)}">
+                    <span>${escapeHtml(pickLang(itin.title, lang))}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      personage.nia_wiki_title
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('wikiSectionTitle'))}</h3>
+            <div id="wiki-live-slot">
+              <p class="wiki-extract">${escapeHtml(t('wikiLoading'))}</p>
+            </div>
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      personage.sources?.length
+        ? `
+          <section class="detail-section">
+            <h3 class="detail-section-title">${escapeHtml(t('sourcesSectionTitle'))}</h3>
+            ${renderSourceCardsHtml(personage.sources)}
+          </section>
+        `
+        : ''
+    }
+  `;
+
+  contentEl.querySelectorAll('button[data-person-place]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = places?.features.find((item) => item.properties.id === btn.dataset.personPlace);
+      if (f && onSelectPlace) onSelectPlace(f);
+    });
+  });
+
+  contentEl.querySelectorAll('button[data-person-itin]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (onStartItinerary) onStartItinerary(btn.dataset.personItin);
+    });
+  });
+
+  hydrateCommonsMedia(contentEl);
+
+  if (personage.nia_wiki_title) {
+    const wiki = await fetchNiasWikipediaSummary(personage.nia_wiki_title);
+    const slot = document.getElementById('wiki-live-slot');
+    if (!slot || titleEl.textContent !== personage.name) return;
 
     if (wiki && wiki.extract) {
       slot.innerHTML = `

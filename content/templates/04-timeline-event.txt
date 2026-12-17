@@ -1,0 +1,39 @@
+# ==============================================================================
+# TEMPLATE 04 — HISTORY TIMELINE EVENT  (goes into: data/timeline.json)
+# ==============================================================================
+# HOW TO USE:
+#   1. Copy this file into content/submissions/.
+#   2. Fill in the fields below. You can add multiple [TIMELINE] sections.
+#   3. The script automatically sorts the timeline chronologically by Year!
+#   4. BCE dates work too (e.g. "Year: -12000" or "Year: 12000 BCE").
+# ==============================================================================
+
+[TIMELINE]
+# Optional — auto-generated from Year + Title if left blank
+ID: 1865-denninger-mission
+
+# Required — numeric year used for chronological sorting (negative or "BCE" for BCE)
+Year: 1865
+
+# Optional — text displayed on the timeline card (e.g., "1865", "1865–1875", "~12,000 BCE")
+Year Label: 1865
+
+# Optional — ochre, crimson, blue, teal, purple, or hex code
+Color: blue
+
+# Optional — clicking this timeline card jumps to a Place OR an Itinerary on the map
+Place ID: gunungsitoli
+Itinerary ID:
+
+# Required (at least one language)
+Title (EN): Early Mission Station in Gunungsitoli
+Title (ID): Pos Misi Awal di Gunungsitoli
+Title (NIA):
+
+# Optional — link opened by the "↗" button (usually a section of Ofanöŵa Ginötö on Nias Wikipedia)
+Wiki URL: https://nia.wikipedia.org/wiki/Ofan%C3%B6%C5%B5a_Gin%C3%B6t%C3%B6_Nono_Niha
+
+# Or provide language-specific URLs instead:
+# Wiki URL (EN):
+# Wiki URL (ID):
+# Wiki URL (NIA):

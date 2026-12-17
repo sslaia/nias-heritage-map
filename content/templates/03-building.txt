@@ -1,0 +1,53 @@
+# ==============================================================================
+# TEMPLATE 03 — 3D BUILDING / VILLAGE STRUCTURE  (goes into: data/buildings.geojson)
+# ==============================================================================
+# HOW TO USE:
+#   1. Copy this file into content/submissions/ (for example: my-building.txt).
+#   2. You do NOT need to draw a GeoJSON polygon! Just paste ONE center point
+#      in "Coordinates:" and an approximate "Size:" (width x depth in meters).
+#      The script automatically builds a valid 3D building footprint for you.
+#   3. If you DO have exact corners (e.g. from geojson.io), use "Footprint:"
+#      instead of "Coordinates:" and "Size:".
+# ==============================================================================
+
+[BUILDING]
+# Optional — auto-generated as "bldg-<name>" if left blank
+ID: bldg-hiliamaetaniha-omo-sebua
+
+# Required — must match the ID of a place in data/places.geojson (or same file)
+Place ID: hiliamaetaniha
+
+# Required — display name shown in 3D view and place drawer
+Name (Li Niha): Omo Sebua Hiliamaetaniha
+
+# Optional — omo_sebua, omo_hada, tower, mission_station, church, fort, monument
+Type: omo_sebua
+
+# Optional — "extant" (still standing) or "historical" (no longer standing)
+Status: extant
+
+# Optional — 3D height in meters (e.g., 10-15 for houses, 20-28 for Omo Sebua / towers)
+Height: 20
+
+# Optional — color name (ochre, crimson, dark-red, blue, teal) or hex code
+Color: ochre
+
+# Easy option: paste ONE center coordinate from Google Maps + approximate size in meters
+Coordinates: 0.6258, 97.7685
+Size: 32 x 26
+
+# Advanced option (delete Coordinates & Size above if using exact polygon corners):
+# Footprint:
+# - 0.6259, 97.7683
+# - 0.6259, 97.7687
+# - 0.6256, 97.7687
+# - 0.6256, 97.7683
+
+# Required (at least one language)
+Description (EN): Traditional chief's house overlooking the stone courtyard. Footprint is illustrative pending local GPS survey.
+Description (ID): Rumah adat bangsawan yang menghadap halaman batu. Denah bersifat ilustratif menunggu survei GPS setempat.
+Description (NIA):
+
+# Optional — Wikimedia Commons photos of this building
+Photos:
+# - File:Example_Building.jpg | Traditional house photo
